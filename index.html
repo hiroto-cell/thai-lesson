@@ -1,0 +1,1506 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>タイ語フラッシュカード</title>
+<meta name="description" content="タイ語の単語183語と実用文44文を、間隔反復と○✕の苦手管理で覚えるフラッシュカード。">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0E6B57" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="タイ語カード">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png" type="image/png">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head><body>
+<title>タイ語フラッシュカード</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+Thai:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: one narrow column — header, tab views, card in flow, judgement bar pinned to the bottom. */
+:root{
+  --bg:#F2F5F2; --surface:#FFFFFF; --surface-2:#E7EDE8; --fg:#14211C; --fg-dim:#5A6760;
+  --line:#D3DBD4; --accent:#0E6B57; --accent-soft:#DCEBE4; --gold:#9A6D1F;
+  --good:#2E7A4C; --good-soft:#DFF0E5; --bad:#9E3A3A; --bad-soft:#F6E2E2;
+  --thai:'Noto Serif Thai',serif;
+  --body:'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1512; --surface:#16201C; --surface-2:#1F2B26; --fg:#E7EFE9; --fg-dim:#97A69D;
+  --line:#2B3A33; --accent:#4FC3A2; --accent-soft:#14302A; --gold:#D6A54E;
+  --good:#5BC98B; --good-soft:#153226; --bad:#E07A7A; --bad-soft:#331C1C; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0D1512; --surface:#16201C; --surface-2:#1F2B26; --fg:#E7EFE9; --fg-dim:#97A69D;
+  --line:#2B3A33; --accent:#4FC3A2; --accent-soft:#14302A; --gold:#D6A54E;
+  --good:#5BC98B; --good-soft:#153226; --bad:#E07A7A; --bad-soft:#331C1C; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.7;
+  -webkit-text-size-adjust:100%}
+.app{max-width:640px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:20px 48px;display:flex;flex-direction:column;gap:18px}
+
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;gap:2px;min-width:0}
+.brand .th{font-family:var(--thai);font-size:1.45rem;font-weight:600;color:var(--accent);line-height:1.4}
+.brand .ja{font-size:.76rem;letter-spacing:.09em;color:var(--fg-dim)}
+.sync{font-family:var(--mono);font-size:.68rem;color:var(--fg-dim);border:1px solid var(--line);
+  border-radius:999px;padding:2px 9px;white-space:nowrap}
+
+.tabs{display:flex;gap:4px;background:var(--surface-2);border-radius:12px;padding:4px}
+.tabs button{flex:1;min-width:0;border:0;background:transparent;color:var(--fg-dim);
+  font-family:inherit;font-size:.84rem;font-weight:500;padding:9px 3px;border-radius:9px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--fg);
+  box-shadow:0 1px 3px rgba(0,0,0,.09)}
+.tabs button b{font-family:var(--mono);font-size:.74rem;color:var(--bad);font-weight:500}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);
+  outline-offset:2px}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;
+  display:flex;flex-direction:column;gap:13px}
+h2{font-size:.74rem;letter-spacing:.14em;color:var(--fg-dim);margin:0;font-weight:500}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grow{flex:1;min-width:0}
+.muted{color:var(--fg-dim);font-size:.81rem;margin:0}
+
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.count{background:var(--surface-2);border-radius:11px;padding:11px 8px;text-align:center;min-width:0}
+.count b{display:block;font-family:var(--mono);font-size:1.45rem;font-weight:500;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.count span{font-size:.71rem;color:var(--fg-dim)}
+.count.due b{color:var(--accent)}
+.count.new b{color:var(--gold)}
+.count.ng b{color:var(--bad)}
+
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--fg);font-family:inherit;
+  font-size:.86rem;font-weight:500;padding:10px 16px;border-radius:10px;cursor:pointer;
+  touch-action:manipulation}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-size:.95rem;
+  padding:14px 18px;width:100%}
+.btn.primary:disabled{opacity:.5;cursor:default;background:var(--surface-2);color:var(--fg-dim);
+  border-color:var(--line)}
+.btn.sub{background:var(--surface-2);width:100%;font-size:.88rem;padding:12px}
+.btn.sub:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--bad)}
+select,input[type=text]{font-family:inherit;font-size:.86rem;color:var(--fg);background:var(--surface);
+  border:1px solid var(--line);border-radius:9px;padding:9px 10px;max-width:100%}
+label.field{display:flex;flex-direction:column;gap:4px;font-size:.73rem;color:var(--fg-dim);flex:1;
+  min-width:130px}
+label.check{display:flex;gap:8px;align-items:center;font-size:.82rem;cursor:pointer}
+input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px}
+
+.bar{display:block;height:5px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
+
+/* ---- card ---- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px 16px 22px;
+  min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;text-align:center;position:relative}
+.card.tappable{cursor:pointer}
+.card .dirtag{position:absolute;top:11px;left:14px;font-family:var(--mono);font-size:.63rem;
+  letter-spacing:.05em;color:var(--fg-dim)}
+.card .cat{position:absolute;top:11px;right:14px;font-size:.63rem;color:var(--fg-dim)}
+.thai-big{font-family:var(--thai);font-weight:600;font-size:clamp(2.1rem,10vw,2.9rem);line-height:1.6;
+  word-break:break-word}
+.thai-sent{font-family:var(--thai);font-weight:600;font-size:clamp(1.35rem,6vw,1.75rem);line-height:1.85;
+  word-break:break-word}
+.ja-big{font-size:clamp(1.25rem,5.5vw,1.6rem);font-weight:500;line-height:1.6}
+.roman{font-family:var(--mono);font-size:.95rem;color:var(--accent);line-height:1.6;
+  word-break:break-word}
+.kana{font-size:.9rem;color:var(--fg-dim)}
+.ja-ans{font-size:1.3rem;font-weight:500;line-height:1.5}
+.divider{width:46px;height:1px;background:var(--line)}
+.tap{font-size:.73rem;color:var(--fg-dim)}
+.speak{border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:999px;
+  padding:7px 15px;font-family:inherit;font-size:.8rem;cursor:pointer;touch-action:manipulation}
+.speak:hover{border-color:var(--accent)}
+
+/* 単語分解テーブル */
+.gloss{width:100%;border-top:1px solid var(--line);margin-top:4px;padding-top:10px;
+  display:flex;flex-direction:column;gap:5px;text-align:left}
+.gloss .g{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:baseline;
+  padding-bottom:5px;border-bottom:1px dashed var(--line)}
+.gloss .g:last-child{border-bottom:0;padding-bottom:0}
+.gloss .gt{font-family:var(--thai);font-size:1.05rem;line-height:1.5}
+.gloss .gj{font-size:.84rem}
+.gloss .gr{grid-column:1;font-family:var(--mono);font-size:.68rem;color:var(--fg-dim)}
+.note{width:100%;text-align:left;background:var(--accent-soft);border-radius:10px;padding:11px 13px;
+  font-size:.82rem;line-height:1.75}
+.note b{display:block;font-size:.68rem;letter-spacing:.1em;color:var(--accent);font-weight:500;
+  margin-bottom:3px}
+.note .mono{font-family:var(--thai);font-size:.95em}
+.ex{width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;padding:11px 13px;
+  display:flex;flex-direction:column;gap:4px}
+.ex b{font-size:.68rem;letter-spacing:.1em;color:var(--fg-dim);font-weight:500}
+.ex .ex-th{font-family:var(--thai);font-size:1.12rem;line-height:1.75}
+.ex .ex-rm{font-family:var(--mono);font-size:.78rem;color:var(--accent);line-height:1.6;
+  word-break:break-word}
+.ex .ex-ja{font-size:.84rem;line-height:1.6}
+.ex .ex-speak{align-self:flex-start;margin-top:3px;border:1px solid var(--line);
+  background:var(--surface-2);color:var(--fg);border-radius:999px;padding:5px 12px;
+  font-family:inherit;font-size:.74rem;cursor:pointer;touch-action:manipulation}
+
+/* 並べ替え */
+.build{display:flex;flex-direction:column;gap:11px}
+.slot{min-height:62px;border:1px dashed var(--line);border-radius:12px;padding:9px;display:flex;
+  gap:7px;flex-wrap:wrap;align-items:flex-start;background:var(--surface)}
+.slot.empty{align-items:center;justify-content:center}
+.slot .ph{font-size:.78rem;color:var(--fg-dim)}
+.pool{display:flex;gap:7px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:.95rem;line-height:1.5;border:1px solid var(--line);
+  background:var(--surface-2);color:var(--fg);border-radius:10px;padding:7px 12px;cursor:pointer;
+  touch-action:manipulation;letter-spacing:.01em}
+.chip:hover{border-color:var(--accent)}
+.chip.inslot{background:var(--accent-soft);border-color:var(--accent)}
+.chip:disabled{opacity:.3;cursor:default}
+.verdict{border-radius:11px;padding:11px 13px;font-size:.88rem;font-weight:500;text-align:center}
+.verdict.ok{background:var(--good-soft);color:var(--good)}
+.verdict.no{background:var(--bad-soft);color:var(--bad)}
+
+/* 判定バー */
+.judge,#reveal-wrap,#next-wrap{position:sticky;bottom:0;z-index:5;background:var(--bg);
+  padding-top:10px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
+.judge{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.judge button{border:1px solid var(--line);border-radius:12px;padding:14px 6px;font-family:inherit;
+  cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;
+  min-height:62px;background:var(--surface);color:var(--fg);touch-action:manipulation;user-select:none;
+  -webkit-tap-highlight-color:transparent}
+.judge button span{font-size:.95rem;font-weight:700}
+.judge button em{font-family:var(--mono);font-size:.65rem;font-style:normal;color:var(--fg-dim)}
+.judge button[data-j="1"]{border-color:var(--good);color:var(--good)}
+.judge button[data-j="1"]:active{background:var(--good-soft)}
+.judge button[data-j="0"]{border-color:var(--bad);color:var(--bad)}
+.judge button[data-j="0"]:active{background:var(--bad-soft)}
+
+/* リスト */
+.list{display:flex;flex-direction:column;max-height:430px;overflow-y:auto;margin:0;padding:0;
+  list-style:none}
+.list li{display:flex;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list .l-th{font-family:var(--thai);font-size:1.1rem;line-height:1.5;flex:0 0 7.2em;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.list .l-th.wide{flex:1 1 auto;min-width:0}
+.list .l-mid{flex:1;min-width:0}
+.list .l-ja{font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .l-rm{font-family:var(--mono);font-size:.67rem;color:var(--fg-dim);overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.pill{font-size:.63rem;padding:2px 7px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);
+  color:var(--fg-dim)}
+.pill.learn{border-color:var(--gold);color:var(--gold)}
+.pill.mature{border-color:var(--good);color:var(--good)}
+.pill.duep{border-color:var(--accent);color:var(--accent)}
+.pill.bad{border-color:var(--bad);color:var(--bad)}
+.x{border:0;background:transparent;color:var(--fg-dim);cursor:pointer;font-size:1rem;padding:2px 5px}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:9px}
+.tile{background:var(--surface-2);border-radius:11px;padding:11px 9px;min-width:0}
+.tile b{display:block;font-family:var(--mono);font-size:1.2rem;font-weight:500;
+  font-variant-numeric:tabular-nums}
+.tile span{font-size:.69rem;color:var(--fg-dim)}
+.fc{display:flex;gap:6px;align-items:flex-end;height:94px}
+.fc div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;
+  min-width:0}
+.fc i{display:block;width:100%;background:var(--accent);border-radius:4px 4px 0 0;min-height:2px}
+.fc small{font-size:.61rem;color:var(--fg-dim);font-family:var(--mono)}
+.catrow{display:grid;grid-template-columns:4.6em 1fr 3.4em;gap:9px;align-items:center;font-size:.78rem}
+.catrow .n{font-family:var(--mono);font-size:.69rem;color:var(--fg-dim);text-align:right;
+  font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="app">
+  <div class="top">
+    <div class="brand">
+      <div class="th">เรียนภาษาไทย</div>
+      <div class="ja">rian phaa-sǎa-thai ・ タイ語フラッシュカード</div>
+    </div>
+    <div class="sync" id="sync">読み込み中</div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button id="tab-study" role="tab" aria-selected="true">学習</button>
+    <button id="tab-weak" role="tab" aria-selected="false">苦手 <b id="tab-ng"></b></button>
+    <button id="tab-list" role="tab" aria-selected="false">一覧</button>
+    <button id="tab-stats" role="tab" aria-selected="false">記録</button>
+  </div>
+
+  <!-- ===== 学習 ===== -->
+  <section id="view-study" style="display:flex;flex-direction:column;gap:18px">
+    <div class="panel" id="start-panel">
+      <h2>今日の出題</h2>
+      <div class="counts">
+        <div class="count due"><b id="c-due">0</b><span>復習</span></div>
+        <div class="count new"><b id="c-new">0</b><span>新規</span></div>
+        <div class="count ng"><b id="c-ng">0</b><span>苦手</span></div>
+      </div>
+      <label class="field">練習の種類
+        <select id="sel-mode">
+          <option value="mix">ミックス(単語+文章)</option>
+          <option value="word">単語カード</option>
+          <option value="read">文章を読む(タイ語→日本語)</option>
+          <option value="build">文章を作る(並べ替え)</option>
+        </select>
+      </label>
+      <div class="row">
+        <label class="field">出題範囲
+          <select id="sel-cat"><option value="">すべてのカテゴリ</option></select>
+        </label>
+        <label class="field">1回の新規
+          <select id="sel-new">
+            <option value="5">5問</option><option value="10" selected>10問</option>
+            <option value="20">20問</option><option value="40">40問</option>
+          </select>
+        </label>
+      </div>
+      <button class="btn primary" id="btn-start">学習をはじめる</button>
+      <button class="btn sub" id="btn-start-ng">苦手だけ復習する</button>
+      <label class="check"><input type="checkbox" id="chk-speak" checked>答えを表示したらタイ語を読み上げる</label>
+      <p class="muted" id="voice-note" hidden>この端末にタイ語の音声が見つかりません。読み上げは無音になる場合があります。</p>
+    </div>
+
+    <div id="session" hidden style="display:flex;flex-direction:column;gap:13px">
+      <div class="bar"><i id="s-bar" style="width:0%"></i></div>
+      <div class="row" style="justify-content:space-between">
+        <span class="muted" id="s-count">0 / 0</span>
+        <button class="btn ghost" id="btn-quit" style="padding:4px 10px;font-size:.76rem">終了</button>
+      </div>
+      <div class="card" id="card" tabindex="0" role="button" aria-label="カード"></div>
+      <div id="build-wrap" hidden class="build">
+        <div class="slot empty" id="slot"><span class="ph">下の発音記号を順番にタップして文を作る</span></div>
+        <div class="pool" id="pool"></div>
+        <div class="row">
+          <button class="btn grow" id="btn-check">確認する</button>
+          <button class="btn" id="btn-clear">やり直す</button>
+          <button class="btn danger" id="btn-giveup">わからない</button>
+        </div>
+      </div>
+      <div id="reveal-wrap"><button class="btn primary" id="btn-reveal">答えを見る</button></div>
+      <div class="judge" id="judge" hidden></div>
+      <div id="next-wrap" hidden><button class="btn primary" id="btn-next">次の問題へ</button></div>
+    </div>
+
+    <div class="panel" id="done-panel" hidden>
+      <h2>セッション終了</h2>
+      <div class="counts">
+        <div class="count"><b id="d-ans">0</b><span>回答</span></div>
+        <div class="count"><b id="d-ok">0</b><span>できた</span></div>
+        <div class="count ng"><b id="d-ng">0</b><span>できなかった</span></div>
+      </div>
+      <p class="muted" id="d-msg"></p>
+      <button class="btn primary" id="btn-again">続けて学習する</button>
+      <button class="btn sub" id="btn-again-ng">今できなかったものを復習する</button>
+    </div>
+  </section>
+
+  <!-- ===== 苦手 ===== -->
+  <section id="view-weak" hidden style="display:flex;flex-direction:column;gap:18px">
+    <div class="panel">
+      <h2>できなかったもの</h2>
+      <p class="muted">×を押した問題がここに残ります。2回続けて○になると外れます。</p>
+      <ul class="list" id="nglist"></ul>
+      <button class="btn primary" id="btn-ng2">苦手だけ復習する</button>
+    </div>
+  </section>
+
+  <!-- ===== 一覧 ===== -->
+  <section id="view-list" hidden style="display:flex;flex-direction:column;gap:18px">
+    <div class="panel">
+      <div class="row">
+        <input type="text" id="q" class="grow" placeholder="タイ語・カナ・日本語で検索">
+        <select id="sel-kind">
+          <option value="w">単語</option><option value="s">文章</option>
+        </select>
+      </div>
+      <ul class="list" id="ilist"></ul>
+      <p class="muted" id="icount"></p>
+    </div>
+
+    <div class="panel">
+      <h2>単語を追加</h2>
+      <div class="row">
+        <label class="field">タイ語<input type="text" id="n-th" placeholder="น้ำแข็ง"></label>
+        <label class="field">日本語<input type="text" id="n-ja" placeholder="氷"></label>
+      </div>
+      <div class="row">
+        <label class="field">発音カナ<input type="text" id="n-kana" placeholder="ナームケーン"></label>
+        <label class="field">ローマ字(声調記号つき・必須)<input type="text" id="n-rm" placeholder="náam-khɛ̌ng"></label>
+        <label class="field">カテゴリ<select id="n-cat"></select></label>
+      </div>
+      <label class="field">解説(複合語の内訳など・任意)
+        <input type="text" id="n-note" placeholder="น้ำ náam(水) + แข็ง khɛ̌ng(硬い) → 氷">
+      </label>
+      <label class="field">例文(タイ語・任意)
+        <input type="text" id="n-ex" placeholder="ไม่ใส่น้ำแข็งครับ">
+      </label>
+      <div class="row">
+        <label class="field">例文のローマ字(声調記号つき)
+          <input type="text" id="n-exrm" placeholder="mâi sài náam-khɛ̌ng khráp"></label>
+        <label class="field">例文の訳
+          <input type="text" id="n-exja" placeholder="氷なしでお願いします。"></label>
+      </div>
+      <div class="row">
+        <button class="btn" id="btn-add">追加する</button>
+        <span class="muted" id="add-msg"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>データ</h2>
+      <div class="row">
+        <button class="btn danger" id="btn-reset">学習の記録をリセット</button>
+        <span class="muted" id="reset-msg"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 記録 ===== -->
+  <section id="view-stats" hidden style="display:flex;flex-direction:column;gap:18px">
+    <div class="panel">
+      <h2>習得の状況</h2>
+      <div class="tiles">
+        <div class="tile"><b id="t-total">0</b><span>登録数</span></div>
+        <div class="tile"><b id="t-mature">0</b><span>定着</span></div>
+        <div class="tile"><b id="t-learn">0</b><span>学習中</span></div>
+        <div class="tile"><b id="t-new">0</b><span>未学習</span></div>
+        <div class="tile"><b id="t-ng">0</b><span>苦手</span></div>
+        <div class="tile"><b id="t-ngtotal">0</b><span>✕の累計</span></div>
+        <div class="tile"><b id="t-streak">0</b><span>連続日数</span></div>
+      </div>
+      <div class="bar"><i id="t-bar" style="width:0%"></i></div>
+      <p class="muted" id="t-sum"></p>
+    </div>
+    <div class="panel">
+      <h2>これからの復習予定</h2>
+      <div class="fc" id="fc"></div>
+    </div>
+    <div class="panel">
+      <h2>カテゴリ別の着手状況</h2>
+      <div id="catstats" style="display:flex;flex-direction:column;gap:9px"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+"use strict";
+const CATS = ["挨拶","数字","人","食事","買い物","移動","時間","形容詞","動詞","仕事"];
+
+/* ---------- 例文: タイ語見出し → [タイ文, ローマ字(声調記号つき), 日本語訳] ---------- */
+const EX = {
+"สวัสดี":["สวัสดีครับ คุณสบายดีไหมครับ","sà-wàt-dii khráp khun sà-baai-dii mǎi khráp","こんにちは、お元気ですか。"],
+"ขอบคุณ":["ขอบคุณสำหรับข้อมูลครับ","khɔ̀ɔp-khun sǎm-ràp khɔ̂ɔ-muun khráp","情報をありがとうございます。"],
+"ขอโทษ":["ขอโทษครับ ผมมาสายครับ","khɔ̌ɔ-thôot khráp phǒm maa sǎai khráp","すみません、遅れました。"],
+"ไม่เป็นไร":["ไม่เป็นไรครับ ไม่ต้องรีบครับ","mâi-pen-rai khráp mâi-tɔ̂ng rîip khráp","大丈夫です、急がなくていいです。"],
+"สบายดีไหม":["ไม่ได้เจอกันนานเลย สบายดีไหมครับ","mâi-dâai jəə kan naan ləəi sà-baai-dii mǎi khráp","お久しぶりです、お元気ですか。"],
+"ยินดีที่ได้รู้จัก":["ผมชื่ออิชิอิ ยินดีที่ได้รู้จักครับ","phǒm chʉ̂ʉ ìchìi yin-dii-thîi-dâai-rúu-jàk khráp","石井です、はじめまして。"],
+"ลาก่อน":["ลาก่อนครับ เจอกันสัปดาห์หน้าครับ","laa-kɔ̀ɔn khráp jəə kan sàp-daa nâa khráp","さようなら、また来週。"],
+"ใช่":["ใช่ครับ ผมเป็นคนญี่ปุ่นครับ","châi khráp phǒm pen khon yîi-pùn khráp","はい、私は日本人です。"],
+"ไม่ใช่":["ไม่ใช่ครับ ผมไม่ใช่วิศวกรครับ","mâi-châi khráp phǒm mâi-châi wít-sa-wa-kɔɔn khráp","いいえ、私はエンジニアではありません。"],
+"ครับ":["ได้ครับ ผมจะทำให้ครับ","dâai khráp phǒm jà tham hâi khráp","はい、やっておきます。"],
+"เชิญ":["เชิญนั่งครับ","chəən nâng khráp","どうぞお掛けください。"],
+"สิบ":["ขอเวลาสิบนาทีครับ","khɔ̌ɔ wee-laa sìp naa-thii khráp","10分ください。"],
+"ร้อย":["อันนี้ร้อยบาทครับ","an-níi rɔ́ɔi bàat khráp","これは100バーツです。"],
+"พัน":["ทั้งหมดสองพันบาทครับ","tháng-mòt sɔ̌ɔng phan bàat khráp","合計2000バーツです。"],
+"ผม":["ผมชื่ออิชิอิครับ","phǒm chʉ̂ʉ ìchìi khráp","私は石井です。"],
+"คุณ":["คุณทำงานที่ไหนครับ","khun tham-ngaan thîi-nǎi khráp","どちらでお勤めですか。"],
+"เขา":["เขาเป็นหัวหน้าฝ่ายผลิตครับ","kháo pen hǔa-nâa fàai-phà-lìt khráp","彼は製造部門の責任者です。"],
+"เรา":["เราประชุมกันพรุ่งนี้ครับ","rao pra-chum kan phrûng-níi khráp","私たちは明日打ち合わせします。"],
+"คน":["ที่โรงงานมีพนักงานห้าสิบคนครับ","thîi roong-ngaan mii pha-nák-ngaan hâa-sìp khon khráp","工場には従業員が50人います。"],
+"เพื่อน":["เพื่อนผมทำงานที่บริษัทนี้ครับ","phʉ̂an phǒm tham-ngaan thîi bɔɔ-ri-sàt níi khráp","私の友人はこの会社で働いています。"],
+"พี่":["พี่ครับ ขอน้ำหน่อยครับ","phîi khráp khɔ̌ɔ náam nɔ̀i khráp","すみません、水をください。"],
+"น้อง":["น้องคนนี้ดูแลข้อมูลครับ","nɔ́ɔng khon níi duu-lɛɛ khɔ̂ɔ-muun khráp","この方がデータを担当しています。"],
+"หัวหน้า":["หัวหน้าผมจะมาด้วยครับ","hǔa-nâa phǒm jà maa dûai khráp","私の上司も一緒に来ます。"],
+"กิน":["กินข้าวแล้วหรือยังครับ","kin khâao lɛ́ɛo rʉ̌ʉ yang khráp","もう食事されましたか。"],
+"ข้าว":["ขอข้าวหนึ่งจานครับ","khɔ̌ɔ khâao nʉ̀ng jaan khráp","ご飯を1皿ください。"],
+"น้ำ":["ขอน้ำเปล่าหนึ่งแก้วครับ","khɔ̌ɔ náam-plàao nʉ̀ng kɛ̂ɛo khráp","水を1杯ください。"],
+"น้ำแข็ง":["ไม่ใส่น้ำแข็งครับ","mâi sài náam-khɛ̌ng khráp","氷なしでお願いします。"],
+"น้ำปลา":["ขอน้ำปลาหน่อยครับ","khɔ̌ɔ náam-plaa nɔ̀i khráp","ナンプラーをください。"],
+"น้ำเปล่า":["ขอน้ำเปล่าเย็นๆ ครับ","khɔ̌ɔ náam-plàao yen-yen khráp","冷たい水をください。"],
+"อร่อย":["อาหารร้านนี้อร่อยมากครับ","aa-hǎan ráan níi a-rɔ̀i mâak khráp","この店の料理はとてもおいしいです。"],
+"เผ็ด":["ขอไม่เผ็ดครับ","khɔ̌ɔ mâi phèt khráp","辛くしないでください。"],
+"ร้านอาหาร":["แถวนี้มีร้านอาหารไหมครับ","thɛ̌ɛo níi mii ráan-aa-hǎan mǎi khráp","この辺にレストランはありますか。"],
+"ข้าวผัด":["ขอข้าวผัดไก่หนึ่งจานครับ","khɔ̌ɔ khâao-phàt kài nʉ̀ng jaan khráp","鶏のチャーハンを1皿ください。"],
+"ต้มยำ":["ต้มยำร้านนี้เผ็ดมากครับ","tôm-yam ráan níi phèt mâak khráp","この店のトムヤムはとても辛いです。"],
+"กาแฟ":["ขอกาแฟร้อนหนึ่งแก้วครับ","khɔ̌ɔ kaa-fɛɛ rɔ́ɔn nʉ̀ng kɛ̂ɛo khráp","ホットコーヒーを1杯ください。"],
+"หิว":["ผมหิวแล้วครับ","phǒm hǐu lɛ́ɛo khráp","お腹がすきました。"],
+"อิ่ม":["อิ่มแล้วครับ ขอบคุณครับ","ìm lɛ́ɛo khráp khɔ̀ɔp-khun khráp","もう満腹です、ありがとうございます。"],
+"เท่าไหร่":["ค่าติดตั้งเท่าไหร่ครับ","khâa tìt-tâng thâo-rài khráp","設置費用はいくらですか。"],
+"แพง":["ราคานี้แพงไปครับ","raa-khaa níi phɛɛng pai khráp","この価格は高すぎます。"],
+"ถูก":["ร้านนั้นถูกกว่าครับ","ráan nán thùuk kwàa khráp","あちらの店のほうが安いです。"],
+"เงิน":["ขอโอนเงินพรุ่งนี้ได้ไหมครับ","khɔ̌ɔ oon ngən phrûng-níi dâai-mǎi khráp","明日お振込みしてもよいですか。"],
+"เงินเดือน":["ระบบนี้คิดเงินเดือนได้ครับ","ra-bòp níi khít ngən-dʉan dâai khráp","このシステムは給与計算ができます。"],
+"ซื้อ":["บริษัทจะซื้อเครื่องใหม่ครับ","bɔɔ-ri-sàt jà sʉ́ʉ khrʉ̂ang mài khráp","会社は新しい機械を買います。"],
+"ขาย":["เราขายระบบไอทีครับ","rao khǎai ra-bòp ai-thii khráp","私たちはITシステムを販売しています。"],
+"ลดราคา":["ลดราคาให้หน่อยได้ไหมครับ","lót-raa-khaa hâi nɔ̀i dâai-mǎi khráp","少し値引きしていただけますか。"],
+"บาท":["ทั้งหมดห้าร้อยบาทครับ","tháng-mòt hâa-rɔ́ɔi bàat khráp","合計500バーツです。"],
+"ร้าน":["ร้านเปิดกี่โมงครับ","ráan pə̀ət kìi-moong khráp","店は何時に開きますか。"],
+"ตลาด":["วันเสาร์ผมไปตลาดครับ","wan-sǎo phǒm pai ta-làat khráp","土曜日は市場へ行きます。"],
+"ใบเสร็จ":["ขอใบเสร็จด้วยครับ","khɔ̌ɔ bai-sèt dûai khráp","レシートもください。"],
+"จ่าย":["จ่ายเงินที่นี่ได้ไหมครับ","jàai ngən thîi-nîi dâai-mǎi khráp","ここで支払えますか。"],
+"บัตร":["ใช้บัตรได้ไหมครับ","chái bàt dâai-mǎi khráp","カードは使えますか。"],
+"ไป":["พรุ่งนี้ผมจะไปโรงงานครับ","phrûng-níi phǒm jà pai roong-ngaan khráp","明日、工場へ行きます。"],
+"มา":["ขอบคุณที่มาครับ","khɔ̀ɔp-khun thîi maa khráp","お越しいただきありがとうございます。"],
+"รถ":["ผมมาด้วยรถบริษัทครับ","phǒm maa dûai rót bɔɔ-ri-sàt khráp","社用車で来ました。"],
+"รถไฟฟ้า":["ผมมาด้วยรถไฟฟ้าครับ","phǒm maa dûai rót-fai-fáa khráp","BTSで来ました。"],
+"รถติด":["ขอโทษครับ รถติดมากครับ","khɔ̌ɔ-thôot khráp rót-tìt mâak khráp","すみません、渋滞がひどいです。"],
+"แท็กซี่":["ช่วยเรียกแท็กซี่ให้หน่อยครับ","chûai rîak thɛ́k-sîi hâi nɔ̀i khráp","タクシーを呼んでいただけますか。"],
+"สนามบิน":["ผมต้องไปสนามบินตอนเช้าครับ","phǒm tɔ̂ng pai sa-nǎam-bin tɔɔn-cháao khráp","朝、空港へ行かなければなりません。"],
+"โรงแรม":["โรงแรมอยู่ใกล้โรงงานครับ","roong-rɛɛm yùu klâi roong-ngaan khráp","ホテルは工場の近くです。"],
+"ห้องน้ำ":["ห้องน้ำอยู่ที่ไหนครับ","hɔ̂ng-náam yùu thîi-nǎi khráp","トイレはどこですか。"],
+"ตรงไป":["ตรงไปแล้วเลี้ยวซ้ายครับ","trong-pai lɛ́ɛo líao-sáai khráp","まっすぐ行って左に曲がってください。"],
+"เลี้ยวซ้าย":["เลี้ยวซ้ายที่สี่แยกครับ","líao-sáai thîi sìi-yɛ̂ɛk khráp","交差点を左に曲がってください。"],
+"เลี้ยวขวา":["เลี้ยวขวาตรงหน้าโรงงานครับ","líao-khwǎa trong nâa roong-ngaan khráp","工場の前で右に曲がってください。"],
+"ที่ไหน":["โรงงานอยู่ที่ไหนครับ","roong-ngaan yùu thîi-nǎi khráp","工場はどちらにありますか。"],
+"ใกล้":["โรงงานอยู่ใกล้สนามบินครับ","roong-ngaan yùu klâi sa-nǎam-bin khráp","工場は空港の近くです。"],
+"ไกล":["ที่นั่นไกลจากกรุงเทพไหมครับ","thîi-nân klai jàak krung-thêep mǎi khráp","そこはバンコクから遠いですか。"],
+"วันนี้":["วันนี้ผมมีประชุมสองที่ครับ","wan-níi phǒm mii pra-chum sɔ̌ɔng thîi khráp","今日は2件打ち合わせがあります。"],
+"พรุ่งนี้":["พรุ่งนี้สะดวกไหมครับ","phrûng-níi sà-dùak mǎi khráp","明日はご都合いかがですか。"],
+"เมื่อวาน":["เมื่อวานผมส่งอีเมลให้แล้วครับ","mʉ̂a-waan phǒm sòng ii-meel hâi lɛ́ɛo khráp","昨日メールをお送りしました。"],
+"วันจันทร์":["วันจันทร์หน้าได้ไหมครับ","wan-jan nâa dâai-mǎi khráp","来週の月曜日はいかがですか。"],
+"วันพุธ":["วันพุธผมว่างครับ","wan-phút phǒm wâang khráp","水曜日は空いています。"],
+"เช้า":["ประชุมเช้านี้เก้าโมงครับ","pra-chum cháao níi kâao moong khráp","今朝の打ち合わせは9時です。"],
+"บ่าย":["บ่ายนี้ผมไปหาลูกค้าครับ","bàai níi phǒm pai hǎa lûuk-kháa khráp","午後はお客様を訪問します。"],
+"เย็น":["เย็นนี้ผมกลับบริษัทครับ","yen níi phǒm klàp bɔɔ-ri-sàt khráp","夕方は会社に戻ります。"],
+"ตอนนี้":["ตอนนี้ผมอยู่ที่โรงงานครับ","tɔɔn-níi phǒm yùu thîi roong-ngaan khráp","今、工場にいます。"],
+"กี่โมง":["ประชุมเริ่มกี่โมงครับ","pra-chum rə̂əm kìi-moong khráp","打ち合わせは何時に始まりますか。"],
+"สัปดาห์":["สัปดาห์หน้าผมว่างครับ","sàp-daa nâa phǒm wâang khráp","来週は空いています。"],
+"เดือน":["เดือนหน้าจะเริ่มใช้ระบบครับ","dʉan nâa jà rə̂əm chái ra-bòp khráp","来月からシステムを使い始めます。"],
+"ปี":["ปีนี้เราจะเปิดโรงงานใหม่ครับ","pii níi rao jà pə̀ət roong-ngaan mài khráp","今年、新しい工場を開きます。"],
+"เวลา":["ขอเวลาสักครู่ครับ","khɔ̌ɔ wee-laa sàk-khrûu khráp","少しお時間をください。"],
+"ประมาณ":["ใช้เวลาประมาณหนึ่งเดือนครับ","chái wee-laa pra-maan nʉ̀ng dʉan khráp","約1か月かかります。"],
+"ดี":["ระบบนี้ดีมากครับ","ra-bòp níi dii mâak khráp","このシステムはとても良いです。"],
+"ใจดี":["ลูกค้าคนนี้ใจดีมากครับ","lûuk-kháa khon níi jai-dii mâak khráp","このお客様はとても親切です。"],
+"ใหญ่":["โรงงานนี้ใหญ่มากครับ","roong-ngaan níi yài mâak khráp","この工場はとても大きいです。"],
+"เล็ก":["ห้องนี้เล็กไปครับ","hɔ̂ng níi lék pai khráp","この部屋は少し小さいです。"],
+"ร้อน":["วันนี้ร้อนมากครับ","wan-níi rɔ́ɔn mâak khráp","今日はとても暑いです。"],
+"หนาว":["ในห้องเซิร์ฟเวอร์หนาวมากครับ","nai hɔ̂ng sə̂əp-wəə nǎao mâak khráp","サーバー室はとても寒いです。"],
+"ใหม่":["เราจะใช้ระบบใหม่ครับ","rao jà chái ra-bòp mài khráp","新しいシステムを使います。"],
+"เก่า":["ระบบเก่าช้ามากครับ","ra-bòp kào cháa mâak khráp","古いシステムはとても遅いです。"],
+"เร็ว":["ระบบใหม่เร็วกว่าครับ","ra-bòp mài reo kwàa khráp","新しいシステムのほうが速いです。"],
+"ช้า":["ขอโทษครับ พูดช้าๆ ได้ไหมครับ","khɔ̌ɔ-thôot khráp phûut cháa-cháa dâai-mǎi khráp","すみません、ゆっくり話していただけますか。"],
+"ง่าย":["ระบบนี้ใช้ง่ายมากครับ","ra-bòp níi chái ngâai mâak khráp","このシステムはとても使いやすいです。"],
+"ยาก":["งานนี้ยากแต่สนุกครับ","ngaan níi yâak tɛ̀ɛ sa-nùk khráp","この仕事は難しいですが楽しいです。"],
+"มาก":["ขอบคุณมากครับ","khɔ̀ɔp-khun mâak khráp","本当にありがとうございます。"],
+"สนุก":["ทำงานที่นี่สนุกครับ","tham-ngaan thîi-nîi sa-nùk khráp","ここで働くのは楽しいです。"],
+"ว่าง":["บ่ายนี้ผมว่างครับ","bàai níi phǒm wâang khráp","今日の午後は空いています。"],
+"บ่อย":["เครื่องจักรเสียบ่อยไหมครับ","khrʉ̂ang-jàk sǐa bɔ̀i mǎi khráp","機械はよく故障しますか。"],
+"ทำ":["ผมทำเอกสารให้พรุ่งนี้ครับ","phǒm tham èek-ka-sǎan hâi phrûng-níi khráp","明日、書類をお作りします。"],
+"ทำงาน":["ผมทำงานที่บริษัทไอทีครับ","phǒm tham-ngaan thîi bɔɔ-ri-sàt ai-thii khráp","IT会社で働いています。"],
+"พูด":["ผมพูดภาษาไทยได้นิดหน่อยครับ","phǒm phûut phaa-sǎa-thai dâai nít-nɔ̀i khráp","タイ語を少し話せます。"],
+"ฟัง":["ผมขอฟังความต้องการก่อนครับ","phǒm khɔ̌ɔ fang khwaam-tɔ̂ng-kaan kɔ̀ɔn khráp","まずご要望をお聞かせください。"],
+"อ่าน":["ผมอ่านภาษาไทยไม่ได้ครับ","phǒm àan phaa-sǎa-thai mâi dâai khráp","タイ語は読めません。"],
+"เขียน":["ช่วยเขียนให้หน่อยได้ไหมครับ","chûai khǐan hâi nɔ̀i dâai-mǎi khráp","書いていただけますか。"],
+"ดู":["ขอดูหน้าจอหน่อยครับ","khɔ̌ɔ duu nâa-jɔɔ nɔ̀i khráp","画面を見せてください。"],
+"รู้":["ผมไม่รู้ครับ ขอถามหัวหน้าก่อนครับ","phǒm mâi rúu khráp khɔ̌ɔ thǎam hǔa-nâa kɔ̀ɔn khráp","わかりません、上司に確認させてください。"],
+"เข้าใจ":["เข้าใจแล้วครับ","khâo-jai lɛ́ɛo khráp","わかりました。"],
+"ชอบ":["ลูกค้าชอบแบบนี้ครับ","lûuk-kháa chɔ̂ɔp bɛ̀ɛp níi khráp","お客様はこの形を好まれます。"],
+"อยาก":["ผมอยากดูหน้างานครับ","phǒm yàak duu nâa-ngaan khráp","現場を見たいです。"],
+"ช่วย":["ช่วยอธิบายอีกครั้งได้ไหมครับ","chûai à-thí-baai ìik khráng dâai-mǎi khráp","もう一度説明していただけますか。"],
+"รอ":["ขอรอสักครู่ครับ","khɔ̌ɔ rɔɔ sàk-khrûu khráp","少しお待ちください。"],
+"ได้":["ส่งพรุ่งนี้ได้ไหมครับ","sòng phrûng-níi dâai-mǎi khráp","明日お送りいただけますか。"],
+"ขอ":["ขอนามบัตรด้วยครับ","khɔ̌ɔ naam-bàt dûai khráp","名刺をいただけますか。"],
+"คุย":["ผมอยากคุยกับฝ่ายผลิตครับ","phǒm yàak khui kàp fàai-phà-lìt khráp","製造部門とお話ししたいです。"],
+"ส่ง":["ผมจะส่งใบเสนอราคาให้ครับ","phǒm jà sòng bai-sa-nə̌ə-raa-khaa hâi khráp","見積書をお送りします。"],
+"นัด":["ขอนัดวันพุธได้ไหมครับ","khɔ̌ɔ nát wan-phút dâai-mǎi khráp","水曜日にお約束できますか。"],
+"บริษัท":["บริษัทเราเป็นพาร์ทเนอร์ของไซโบซุครับ","bɔɔ-ri-sàt rao pen pháat-nə̂ə khɔ̌ɔng sai-boo-sù khráp","弊社はサイボウズのパートナーです。"],
+"งาน":["งานนี้ใช้เวลาสองเดือนครับ","ngaan níi chái wee-laa sɔ̌ɔng dʉan khráp","この案件は2か月かかります。"],
+"โรงงาน":["ผมขอดูโรงงานหน่อยได้ไหมครับ","phǒm khɔ̌ɔ duu roong-ngaan nɔ̀i dâai-mǎi khráp","工場を見学させていただけますか。"],
+"โรงเรียน":["ลูกผมไปโรงเรียนที่กรุงเทพครับ","lûuk phǒm pai roong-rian thîi krung-thêep khráp","子供はバンコクの学校に通っています。"],
+"ประชุม":["ประชุมวันนี้สองชั่วโมงครับ","pra-chum wan-níi sɔ̌ɔng chûa-moong khráp","今日の打ち合わせは2時間です。"],
+"ห้องประชุม":["ห้องประชุมอยู่ชั้นสองครับ","hɔ̂ng-pra-chum yùu chán sɔ̌ɔng khráp","会議室は2階です。"],
+"ลูกค้า":["ลูกค้าอยากลดงานเอกสารครับ","lûuk-kháa yàak lót ngaan èek-ka-sǎan khráp","お客様は書類作業を減らしたいとお考えです。"],
+"ราคา":["ราคารวมค่าติดตั้งไหมครับ","raa-khaa ruam khâa tìt-tâng mǎi khráp","価格に設置費用は含まれますか。"],
+"เอกสาร":["ขอเอกสารเป็นภาษาอังกฤษได้ไหมครับ","khɔ̌ɔ èek-ka-sǎan pen phaa-sǎa ang-krìt dâai-mǎi khráp","書類を英語でいただけますか。"],
+"โทรศัพท์":["ขอเบอร์โทรศัพท์ด้วยครับ","khɔ̌ɔ bəə thoo-ra-sàp dûai khráp","電話番号もいただけますか。"],
+"มือถือ":["ผมจะโทรมือถือให้ครับ","phǒm jà thoo mʉʉ-thʉ̌ʉ hâi khráp","携帯にお電話します。"],
+"เสนอ":["ผมขอเสนอระบบใหม่ครับ","phǒm khɔ̌ɔ sa-nə̌ə ra-bòp mài khráp","新しいシステムをご提案します。"],
+"ปัญหา":["ปัญหาคือข้อมูลไม่ตรงกันครับ","pan-hǎa khʉʉ khɔ̂ɔ-muun mâi trong kan khráp","問題はデータが一致しないことです。"],
+"พนักงาน":["พนักงานกรอกข้อมูลด้วยมือครับ","pha-nák-ngaan krɔ̀ɔk khɔ̂ɔ-muun dûai mʉʉ khráp","従業員が手作業でデータを入力しています。"],
+"ตัวอย่าง":["ขอดูตัวอย่างหน่อยครับ","khɔ̌ɔ duu tua-yàang nɔ̀i khráp","サンプルを見せてください。"],
+"ข้อมูล":["ข้อมูลนี้ยังไม่ครบครับ","khɔ̂ɔ-muun níi yang mâi khróp khráp","このデータはまだ揃っていません。"],
+"ระบบ":["ระบบใหม่ใช้ง่ายกว่าครับ","ra-bòp mài chái ngâai kwàa khráp","新しいシステムのほうが使いやすいです。"],
+"หน้างาน":["ขอไปดูหน้างานก่อนครับ","khɔ̌ɔ pai duu nâa-ngaan kɔ̀ɔn khráp","まず現場を見に行かせてください。"],
+"เครื่องจักร":["เครื่องจักรหยุดเมื่อวานครับ","khrʉ̂ang-jàk yùt mʉ̂a-waan khráp","機械が昨日止まりました。"],
+"ฝ่ายผลิต":["ฝ่ายผลิตอยู่ชั้นหนึ่งครับ","fàai-phà-lìt yùu chán nʉ̀ng khráp","製造部門は1階です。"],
+"สำนักงานใหญ่":["สำนักงานใหญ่อยู่ที่ญี่ปุ่นครับ","sǎm-nák-ngaan-yài yùu thîi yîi-pùn khráp","本社は日本にあります。"],
+"ติดต่อ":["ผมจะติดต่อกลับครับ","phǒm jà tìt-tɔ̀ɔ klàp khráp","折り返しご連絡します。"],
+"เลื่อน":["ขอเลื่อนเป็นวันศุกร์ครับ","khɔ̌ɔ lʉ̂an pen wan-sùk khráp","金曜日に変更させてください。"],
+"สะดวก":["พรุ่งนี้เช้าสะดวกไหมครับ","phrûng-níi cháao sà-dùak mǎi khráp","明日の朝はご都合いかがですか。"],
+"ยืนยัน":["ช่วยยืนยันวันประชุมด้วยครับ","chûai yʉʉn-yan wan pra-chum dûai khráp","打ち合わせ日のご確認をお願いします。"],
+"สรุป":["ขอสรุปสั้นๆ ครับ","khɔ̌ɔ sà-rùp sân-sân khráp","簡単にまとめさせてください。"],
+"ตรวจ":["ใครตรวจข้อมูลครับ","khrai trùat khɔ̂ɔ-muun khráp","どなたがデータを確認しますか。"],
+"กรอก":["กรอกข้อมูลที่นี่ครับ","krɔ̀ɔk khɔ̂ɔ-muun thîi-nîi khráp","ここにデータを入力してください。"],
+"นามบัตร":["ขอนามบัตรด้วยครับ","khɔ̌ɔ naam-bàt dûai khráp","名刺をいただけますか。"],
+"ใบเสนอราคา":["ผมจะส่งใบเสนอราคาพรุ่งนี้ครับ","phǒm jà sòng bai-sa-nə̌ə-raa-khaa phrûng-níi khráp","明日、見積書をお送りします。"],
+"ติดตั้ง":["ค่าติดตั้งเท่าไหร่ครับ","khâa tìt-tâng thâo-rài khráp","設置費用はいくらですか。"],
+"อบรม":["เราจะอบรมพนักงานสองวันครับ","rao jà òp-rom pha-nák-ngaan sɔ̌ɔng wan khráp","従業員を2日間研修します。"],
+"ชั้น":["ห้องประชุมอยู่ชั้นสามครับ","hɔ̂ng-pra-chum yùu chán sǎam khráp","会議室は3階です。"]
+};
+
+/* ---------- 単語: [タイ語, ローマ字, カナ, 日本語, カテゴリ, 解説(任意)] ---------- */
+const W = [
+["สวัสดี","sà-wàt-dii","サワッディー","こんにちは","挨拶","サンスクリット svasti(吉祥)が語源。朝昼夜いつでも使える"],
+["ขอบคุณ","khɔ̀ɔp-khun","コープクン","ありがとう","挨拶","ขอบ khɔ̀ɔp(感謝する) + คุณ khun(恩義・あなた)"],
+["ขอโทษ","khɔ̌ɔ-thôot","コートート","すみません","挨拶","ขอ khɔ̌ɔ(求める) + โทษ thôot(罪) → 「罪を請う」が原義"],
+["ไม่เป็นไร","mâi-pen-rai","マイペンライ","大丈夫・どういたしまして","挨拶","ไม่ mâi(〜ない) + เป็น pen(である) + ไร rai(何) → 「何でもない」"],
+["สบายดีไหม","sà-baai-dii-mǎi","サバーイディーマイ","元気ですか","挨拶","สบาย sà-baai(快適) + ดี dii(良い) + ไหม mǎi(〜か)。ไหม mǎi が疑問を作る"],
+["ยินดีที่ได้รู้จัก","yin-dii-thîi-dâai-rúu-jàk","インディーティーダイルーチャック","はじめまして","挨拶","ยินดี yin-dii(喜ぶ) + ที่ได้ thîi-dâai(〜できたこと) + รู้จัก rúu-jàk(知り合う)"],
+["ลาก่อน","laa-kɔ̀ɔn","ラーコーン","さようなら","挨拶","ลา laa(別れる) + ก่อน kɔ̀ɔn(先に) → 「お先に失礼」"],
+["ใช่","châi","チャイ","はい(そうです)","挨拶"],
+["ไม่ใช่","mâi-châi","マイチャイ","いいえ(違います)","挨拶","ไม่ mâi + ใช่ châi。名詞を否定するときは ไม่ใช่ mâi-châi を使う"],
+["ครับ","khráp","クラップ","丁寧語(男性)","挨拶","文末につける男性の丁寧語。女性は ค่ะ khâ"],
+["ค่ะ","khâ","カ","丁寧語(女性)","挨拶"],
+["เชิญ","chəən","チューン","どうぞ","挨拶"],
+["หนึ่ง","nʉ̀ng","ヌン","1","数字"],
+["สอง","sɔ̌ɔng","ソーン","2","数字"],
+["สาม","sǎam","サーム","3","数字"],
+["สี่","sìi","シー","4","数字"],
+["ห้า","hâa","ハー","5","数字","チャットの「555」はこれ(ハーハーハー=笑い声)"],
+["หก","hòk","ホック","6","数字"],
+["เจ็ด","jèt","チェット","7","数字"],
+["แปด","pɛ̀ɛt","ペート","8","数字"],
+["เก้า","kâao","カオ","9","数字"],
+["สิบ","sìp","シップ","10","数字"],
+["สิบเอ็ด","sìp-èt","シップエット","11","数字","สิบ sìp(10) + เอ็ด èt(1)。11以上の1は หนึ่ง nʉ̀ng でなく เอ็ด èt"],
+["ยี่สิบ","yîi-sìp","イーシップ","20","数字","ยี่ yîi(2の古形) + สิบ sìp(10)。20だけ สอง sɔ̌ɔng を使わない"],
+["ร้อย","rɔ́ɔi","ローイ","100","数字"],
+["พัน","phan","パン","1000","数字"],
+["หมื่น","mʉ̀ʉn","ムーン","1万","数字"],
+["แสน","sɛ̌ɛn","セーン","10万","数字"],
+["ล้าน","láan","ラーン","100万","数字"],
+["ผม","phǒm","ポム","私(男性)","人","元は「髪」の意。男性の一人称"],
+["ฉัน","chǎn","チャン","私(女性)","人"],
+["คุณ","khun","クン","あなた","人","名前の前につけると敬称(คุณ khun + 名前)"],
+["เขา","kháo","カオ","彼・彼女","人"],
+["เรา","rao","ラオ","私たち","人"],
+["คน","khon","コン","人","人","คนไทย khon-thai(タイ人)のように国名の前につく"],
+["เพื่อน","phʉ̂an","プアン","友達","人"],
+["ครอบครัว","khrɔ̂ɔp-khrua","クロープクルア","家族","人","ครอบ khrɔ̂ɔp(覆う) + ครัว khrua(台所) → 「ひとつの台所を囲む人々」"],
+["พ่อ","phɔ̂ɔ","ポー","父","人"],
+["แม่","mɛ̂ɛ","メー","母","人","แม่น้ำ mɛ̂ɛ-náam(川)= แม่ mɛ̂ɛ(母) + น้ำ náam(水) のように「大もと」の意でも使う"],
+["ลูก","lûuk","ルーク","子供・実","人","ลูกค้า lûuk-kháa(顧客)、ลูกน้อง lûuk-nɔ́ɔng(部下)など複合語の前半によく出る"],
+["พี่","phîi","ピー","年上の人","人","店員や年上への呼びかけにも使う"],
+["น้อง","nɔ́ɔng","ノーン","年下の人","人","ลูกน้อง lûuk-nɔ́ɔng(部下) = ลูก lûuk + น้อง nɔ́ɔng"],
+["หัวหน้า","hǔa-nâa","フアナー","上司","仕事","หัว hǔa(頭) + หน้า nâa(前) → 「先頭に立つ人」"],
+["กิน","kin","キン","食べる","食事"],
+["ข้าว","khâao","カーオ","ご飯・米","食事","กินข้าว kin-khâao で「食事する」全般を指す"],
+["น้ำ","náam","ナーム","水・液体","食事","複合語の前半で「液体」を表す: น้ำแข็ง náam-khɛ̌ng, น้ำปลา náam-plaa, น้ำมัน náam-man"],
+["น้ำแข็ง","náam-khɛ̌ng","ナームケーン","氷","食事","น้ำ náam(水・液体) + แข็ง khɛ̌ng(硬い) → 「硬い水」=氷"],
+["น้ำปลา","náam-plaa","ナームプラー","ナンプラー","食事","น้ำ náam(液体) + ปลา plaa(魚) → 魚醤"],
+["น้ำเปล่า","náam-plàao","ナームプラーオ","飲料水(ただの水)","食事","น้ำ náam + เปล่า plàao(空の・素の) → 味のついていない水"],
+["น้ำมัน","náam-man","ナームマン","油・ガソリン","食事","น้ำ náam(液体) + มัน man(脂)"],
+["อร่อย","a-rɔ̀i","アロイ","おいしい","食事"],
+["เผ็ด","phèt","ペット","辛い","食事"],
+["หวาน","wǎan","ワーン","甘い","食事"],
+["ร้านอาหาร","ráan-aa-hǎan","ラーンアーハーン","レストラン","食事","ร้าน ráan(店) + อาหาร aa-hǎan(食べ物)"],
+["ข้าวผัด","khâao-phàt","カーオパット","チャーハン","食事","ข้าว khâao(飯) + ผัด phàt(炒める)。料理名は「素材+調理法」の形が多い"],
+["ผัดไทย","phàt-thai","パッタイ","パッタイ","食事","ผัด phàt(炒める) + ไทย thai(タイ) → タイ風炒め麺"],
+["ต้มยำ","tôm-yam","トムヤム","トムヤム","食事","ต้ม tôm(煮る) + ยำ yam(和え物) → 煮込んだ辛味スープ"],
+["ส้มตำ","sôm-tam","ソムタム","青パパイヤサラダ","食事","ส้ม sôm(酸っぱい) + ตำ tam(臼で搗く) → 搗いて作る酸味の料理"],
+["ไข่ดาว","khài-daao","カイダーオ","目玉焼き","食事","ไข่ khài(卵) + ดาว daao(星) → 「星の形の卵」"],
+["กาแฟ","kaa-fɛɛ","カーフェー","コーヒー","食事"],
+["ไก่","kài","カイ","鶏肉","食事"],
+["หมู","mǔu","ムー","豚肉","食事"],
+["ปลา","plaa","プラー","魚","食事"],
+["ผัก","phàk","パック","野菜","食事"],
+["ผลไม้","phǒn-la-máai","ポンラマーイ","果物","食事","ผล phǒn(実) + ไม้ máai(木) → 「木の実」"],
+["อิ่ม","ìm","イム","お腹いっぱい","食事"],
+["หิว","hǐu","ヒウ","お腹がすいた","食事"],
+["เท่าไหร่","thâo-rài","タオライ","いくら","買い物","เท่า thâo(同じだけ) + ไหร่ rài(どれほど)"],
+["แพง","phɛɛng","ペーン","(値段が)高い","買い物"],
+["ถูก","thùuk","トゥーク","安い・正しい","買い物","「安い」と「正しい」の両方の意味がある"],
+["เงิน","ngən","グン","お金・銀","買い物","เงินเดือน ngən-dʉan(給料) = เงิน ngən + เดือน dʉan(月)"],
+["เงินเดือน","ngən-dʉan","グンドゥアン","給料","仕事","เงิน ngən(お金) + เดือน dʉan(月) → 月々のお金"],
+["ซื้อ","sʉ́ʉ","スー","買う","買い物"],
+["ขาย","khǎai","カーイ","売る","買い物"],
+["ลดราคา","lót-raa-khaa","ロットラーカー","値引きする","買い物","ลด lót(減らす) + ราคา raa-khaa(価格)"],
+["บาท","bàat","バート","バーツ","買い物"],
+["ร้าน","ráan","ラーン","店","買い物","ร้านอาหาร ráan-aa-hǎan(レストラン)、ร้านกาแฟ ráan-kaa-fɛɛ(カフェ)"],
+["ตลาด","ta-làat","タラート","市場","買い物"],
+["ตลาดนัด","ta-làat-nát","タラートナット","定期市・ウィークエンドマーケット","買い物","ตลาด ta-làat(市場) + นัด nát(約束) → 決まった日に開く市"],
+["ใบเสร็จ","bai-sèt","バイセット","レシート","買い物","ใบ bai(紙片・葉) + เสร็จ sèt(完了) → 「完了の紙」"],
+["จ่าย","jàai","チャーイ","払う","買い物","จ่ายเงิน jàai-ngən = จ่าย jàai(払う) + เงิน ngən(お金)"],
+["บัตร","bàt","バット","カード","買い物","บัตรเครดิต bàt-khree-dìt = クレジットカード"],
+["ไป","pai","パイ","行く","移動"],
+["มา","maa","マー","来る","移動","มาจาก maa-jàak = มา maa(来る) + จาก jàak(から) → 「〜から来る」"],
+["รถ","rót","ロット","車両","移動","複合語の前半で乗り物を表す: รถไฟ rót-fai, รถเมล์ rót-mee, รถติด rót-tìt"],
+["รถไฟ","rót-fai","ロットファイ","列車","移動","รถ rót(車両) + ไฟ fai(火) → 「火の車」=汽車が語源"],
+["รถไฟฟ้า","rót-fai-fáa","ロットファイファー","高架電車(BTS)","移動","รถ rót + ไฟฟ้า fai-fáa(電気)。ไฟฟ้า fai-fáa は ไฟ fai(火) + ฟ้า fáa(空)"],
+["รถติด","rót-tìt","ロットティット","渋滞","移動","รถ rót(車) + ติด tìt(くっつく・詰まる)"],
+["แท็กซี่","thɛ́k-sîi","テクシー","タクシー","移動"],
+["สนามบิน","sa-nǎam-bin","サナームビン","空港","移動","สนาม sa-nǎam(広場・競技場) + บิน bin(飛ぶ) → 「飛ぶ広場」"],
+["โรงแรม","roong-rɛɛm","ローンレーム","ホテル","移動","โรง roong(〜場・建物) + แรม rɛɛm(泊まる)"],
+["ห้องน้ำ","hɔ̂ng-náam","ホンナーム","トイレ","移動","ห้อง hɔ̂ng(部屋) + น้ำ náam(水) → 「水の部屋」"],
+["ตรงไป","trong-pai","トロンパイ","まっすぐ行く","移動","ตรง trong(直進・真っすぐ) + ไป pai(行く)"],
+["เลี้ยวซ้าย","líao-sáai","リアオサーイ","左に曲がる","移動","เลี้ยว líao(曲がる) + ซ้าย sáai(左)"],
+["เลี้ยวขวา","líao-khwǎa","リアオクワー","右に曲がる","移動","เลี้ยว líao + ขวา khwǎa(右)"],
+["ที่ไหน","thîi-nǎi","ティーナイ","どこ","移動","ที่ thîi(場所) + ไหน nǎi(どの)"],
+["ใกล้","klâi","クライ","近い","移動","ไกล klai(遠い)と綴りも音も似ている。声調で区別する"],
+["ไกล","klai","クライ","遠い","移動"],
+["วันนี้","wan-níi","ワンニー","今日","時間","วัน wan(日) + นี้ níi(この)"],
+["พรุ่งนี้","phrûng-níi","プルンニー","明日","時間","พรุ่ง phrûng(明日) + นี้ níi"],
+["เมื่อวาน","mʉ̂a-waan","ムアワーン","昨日","時間","เมื่อ mʉ̂a(〜の時) + วาน waan(昨日)"],
+["วันจันทร์","wan-jan","ワンチャン","月曜日","時間","วัน wan(日) + จันทร์ jan(月)。曜日はすべて วัน wan + 天体名"],
+["เช้า","cháao","チャーオ","朝","時間"],
+["บ่าย","bàai","バーイ","午後","時間"],
+["เย็น","yen","イェン","夕方・冷たい","時間","ตู้เย็น tûu-yen(冷蔵庫) = ตู้ tûu(戸棚) + เย็น yen(冷たい)"],
+["กลางคืน","klaang-khʉʉn","クラーンクーン","夜","時間","กลาง klaang(真ん中) + คืน khʉʉn(夜) → 「夜の真ん中」"],
+["ตอนนี้","tɔɔn-níi","トーンニー","今","時間","ตอน tɔɔn(時点) + นี้ níi(この)"],
+["กี่โมง","kìi-moong","キーモーン","何時","時間","กี่ kìi(いくつ) + โมง moong(時)"],
+["สัปดาห์","sàp-daa","サプダー","週","時間"],
+["เดือน","dʉan","ドゥアン","月","時間"],
+["ปี","pii","ピー","年","時間"],
+["ดี","dii","ディー","良い","形容詞","ใจดี jai-dii(親切) = ใจ jai(心) + ดี dii"],
+["ใจดี","jai-dii","チャイディー","親切な","形容詞","ใจ jai(心) + ดี dii(良い)。ใจ jai を使った複合語は性格を表す"],
+["ใจร้อน","jai-rɔ́ɔn","チャイローン","短気な","形容詞","ใจ jai(心) + ร้อน rɔ́ɔn(熱い) → 「心が熱い」"],
+["ใหญ่","yài","ヤイ","大きい","形容詞"],
+["เล็ก","lék","レック","小さい","形容詞"],
+["ร้อน","rɔ́ɔn","ローン","暑い・熱い","形容詞"],
+["หนาว","nǎao","ナーオ","寒い","形容詞"],
+["ใหม่","mài","マイ","新しい","形容詞","ไม่ mâi(〜ない)と音が似るので声調に注意"],
+["เก่า","kào","カオ","古い","形容詞"],
+["เร็ว","reo","レオ","速い","形容詞"],
+["ช้า","cháa","チャー","遅い","形容詞","ช้าๆ cháa-cháa と重ねると「ゆっくり」"],
+["สวย","sǔai","スアイ","美しい","形容詞"],
+["ง่าย","ngâai","ンガーイ","簡単な","形容詞"],
+["ยาก","yâak","ヤーク","難しい","形容詞","อยาก yàak(〜したい)と綴りが似ているが別語"],
+["มาก","mâak","マーク","とても","形容詞","修飾する語の後ろに置く: อร่อยมาก a-rɔ̀i-mâak(とてもおいしい)"],
+["สนุก","sa-nùk","サヌック","楽しい","形容詞"],
+["ทำ","tham","タム","する・作る","動詞","ทำงาน tham-ngaan(働く)、ทำอาหาร tham-aa-hǎan(料理する)"],
+["ทำงาน","tham-ngaan","タムンガーン","働く","仕事","ทำ tham(する) + งาน ngaan(仕事)"],
+["พูด","phûut","プート","話す","動詞"],
+["ฟัง","fang","ファン","聞く","動詞"],
+["อ่าน","àan","アーン","読む","動詞"],
+["เขียน","khǐan","キアン","書く","動詞"],
+["ดู","duu","ドゥー","見る","動詞"],
+["รู้","rúu","ルー","知っている","動詞","รู้จัก rúu-jàk(知り合う) = รู้ rúu + จัก jàk"],
+["เข้าใจ","khâo-jai","カオチャイ","理解する","動詞","เข้า khâo(入る) + ใจ jai(心) → 「心に入る」"],
+["ชอบ","chɔ̂ɔp","チョープ","好き","動詞"],
+["อยาก","yàak","ヤーク","〜したい","動詞","動詞の前に置く: อยากกิน yàak-kin(食べたい)"],
+["ช่วย","chûai","チュアイ","助ける・〜してください","動詞","ช่วย chûai + 動詞 + หน่อย nɔ̀i が丁寧な依頼の型"],
+["รอ","rɔɔ","ロー","待つ","動詞"],
+["ได้","dâai","ダイ","できる","動詞","動詞の後ろに置く: พูดได้ phûut-dâai(話せる)。ได้ไหม dâai-mǎi で可否を尋ねる"],
+["ขอ","khɔ̌ɔ","コー","ください・〜させてください","動詞","ขอ khɔ̌ɔ + 名詞 で「〜をください」、ขอ khɔ̌ɔ + 動詞 で「〜させてください」"],
+["คุย","khui","クイ","話す・雑談する","動詞","คุยกับ khui-kàp 〜 で「〜と話す」"],
+["ส่ง","sòng","ソン","送る","動詞"],
+["นัด","nát","ナット","約束する・アポイント","仕事"],
+["บริษัท","bɔɔ-ri-sàt","ボーリサット","会社","仕事"],
+["งาน","ngaan","ンガーン","仕事・イベント","仕事","โรงงาน roong-ngaan(工場)、ทำงาน tham-ngaan(働く)など複合語の後半によく出る"],
+["โรงงาน","roong-ngaan","ローンガーン","工場","仕事","โรง roong(〜場・建物) + งาน ngaan(仕事)。โรงเรียน roong-rian(学校)も同じ型"],
+["โรงเรียน","roong-rian","ローンリアン","学校","仕事","โรง roong + เรียน rian(学ぶ)"],
+["ประชุม","pra-chum","プラチュム","会議","仕事"],
+["ห้องประชุม","hɔ̂ng-pra-chum","ホンプラチュム","会議室","仕事","ห้อง hɔ̂ng(部屋) + ประชุม pra-chum(会議)"],
+["ลูกค้า","lûuk-kháa","ルークカー","顧客","仕事","ลูก lûuk(子・実) + ค้า kháa(商い) → 「商いの相手」"],
+["ราคา","raa-khaa","ラーカー","価格","仕事"],
+["เอกสาร","èek-ka-sǎan","エーカサーン","書類","仕事"],
+["โทรศัพท์","thoo-ra-sàp","トーラサップ","電話","仕事"],
+["มือถือ","mʉʉ-thʉ̌ʉ","ムートゥー","携帯電話","仕事","มือ mʉʉ(手) + ถือ thʉ̌ʉ(持つ) → 「手に持つもの」"],
+["เสนอ","sa-nə̌ə","サヌー","提案する","仕事"],
+["ปัญหา","pan-hǎa","パンハー","問題","仕事"],
+["พนักงาน","pha-nák-ngaan","パナックンガーン","従業員","仕事","งาน ngaan(仕事)を含む語。พนักงานขาย pha-nák-ngaan-khǎai で販売員"],
+["ตัวอย่าง","tua-yàang","トゥアヤーン","サンプル・例","仕事","ตัว tua(体・個) + อย่าง yàang(種類)"]
+,
+["ข้อมูล","khɔ̂ɔ-muun","コームーン","データ・情報","仕事","ข้อ khɔ̂ɔ(項目) + มูล muun(もと) → 情報・データ"],
+["ระบบ","ra-bòp","ラボップ","システム","仕事","ระบบงาน ra-bòp-ngaan(業務システム)のように งาน ngaan と組む"],
+["หน้างาน","nâa-ngaan","ナーンガーン","現場","仕事","หน้า nâa(面・前) + งาน ngaan(仕事) → 「仕事の面」=現場"],
+["เครื่องจักร","khrʉ̂ang-jàk","クルアンチャック","機械","仕事","เครื่อง khrʉ̂ang(機器) + จักร jàk(機械・輪)。เครื่อง khrʉ̂ang 単体でも機械を指す"],
+["ฝ่ายผลิต","fàai-phà-lìt","ファーイパリット","製造部門","仕事","ฝ่าย fàai(部門) + ผลิต phà-lìt(製造する)"],
+["สำนักงานใหญ่","sǎm-nák-ngaan-yài","サムナックンガーンヤイ","本社","仕事","สำนักงาน sǎm-nák-ngaan(事務所) + ใหญ่ yài(大きい) → 「大きい事務所」=本社"],
+["ติดต่อ","tìt-tɔ̀ɔ","ティットー","連絡する","仕事","ติด tìt(つく) + ต่อ tɔ̀ɔ(つなぐ) → 「つなぎ続ける」=連絡する"],
+["เลื่อน","lʉ̂an","ルアン","延期する・ずらす","仕事","画面のスクロールにも使う。เลื่อนประชุม lʉ̂an-pra-chum で会議を延期する"],
+["สะดวก","sà-dùak","サドゥアック","都合がよい・便利","仕事","日程伺いの定番。สะดวกไหม sà-dùak-mǎi で「ご都合いかがですか」"],
+["ยืนยัน","yʉʉn-yan","ユーンヤン","確認する・確定する","仕事","ยืน yʉʉn(立つ) + ยัน yan(支える) → 「立てて支える」=確認する"],
+["สรุป","sà-rùp","サルップ","まとめ・要約","仕事","สรุปประชุม sà-rùp-pra-chum で議事録"],
+["ตรวจ","trùat","トゥルアット","検査する・確認する","仕事","ตรวจสอบ trùat-sɔ̀ɔp(点検する) = ตรวจ trùat + สอบ sɔ̀ɔp(試す)"],
+["กรอก","krɔ̀ɔk","クローク","記入する・入力する","仕事","กรอกข้อมูล krɔ̀ɔk-khɔ̂ɔ-muun でデータ入力"],
+["นามบัตร","naam-bàt","ナームバット","名刺","仕事","นาม naam(名) + บัตร bàt(カード)"],
+["ใบเสนอราคา","bai-sa-nə̌ə-raa-khaa","バイサヌーラーカー","見積書","仕事","ใบ bai(紙) + เสนอ sa-nə̌ə(提案する) + ราคา raa-khaa(価格)"],
+["ติดตั้ง","tìt-tâng","ティットゥン","設置する・導入する","仕事","ติด tìt(つける) + ตั้ง tâng(立てる)。ค่าติดตั้ง khâa-tìt-tâng で設置費用"],
+["อบรม","òp-rom","オプロム","研修する","仕事","อบรมพนักงาน òp-rom-pha-nák-ngaan で従業員研修"],
+["เวลา","wee-laa","ウェーラー","時間","時間","ใช้เวลา chái-wee-laa = ใช้ chái(使う) + เวลา wee-laa → 「時間がかかる」"],
+["ประมาณ","pra-maan","プラマーン","約・およそ","時間","数量の前に置く: ประมาณสิบนาที pra-maan-sìp-naa-thii(約10分)"],
+["ชั้น","chán","チャン","階","移動","ชั้นสอง chán-sɔ̌ɔng(2階)のように後ろに数字を置く"],
+["วันพุธ","wan-phút","ワンプット","水曜日","時間","วัน wan(日) + พุธ phút(水星)"],
+["ว่าง","wâang","ワーン","空いている・暇な","形容詞","人にも時間にも使う。ไม่ว่าง mâi-wâang で「空いていない」"],
+["บ่อย","bɔ̀i","ボイ","頻繁に・よく","形容詞","動詞の後ろに置く: เสียบ่อย sǐa-bɔ̀i(よく壊れる)"]
+].map(a=>({kind:"w",th:a[0],rm:a[1],kana:a[2],ja:a[3],cat:a[4],note:a[5]||"",ex:EX[a[0]]||null}));
+
+/* ---------- 文章: {th, rm, kana, ja, cat, note, tokens:[[タイ語,ローマ字,日本語]]} ---------- */
+const S = [
+{th:"ผมชื่ออิชิอิครับ",rm:"phǒm chʉ̂ʉ ìchìi khráp",kana:"ポム チュー イシイ クラップ",
+ ja:"私は石井です。",cat:"挨拶",
+ note:"タイ語には「〜は」「〜です」に当たる語がない。名詞を並べるだけで文になる。",
+ tokens:[["ผม","phǒm","私"],["ชื่อ","chʉ̂ʉ","名前"],["อิชิอิ","ìchìi","イシイ"],["ครับ","khráp","(丁寧)"]]},
+{th:"ผมมาจากญี่ปุ่นครับ",rm:"phǒm maa-jàak yîi-pùn khráp",kana:"ポム マーチャーク イープン クラップ",
+ ja:"私は日本から来ました。",cat:"挨拶",
+ note:"มาจาก maa-jàak は มา maa(来る) + จาก jàak(〜から)。過去を表す語は不要で、文脈で判断する。",
+ tokens:[["ผม","phǒm","私"],["มาจาก","maa-jàak","〜から来る"],["ญี่ปุ่น","yîi-pùn","日本"],["ครับ","khráp","(丁寧)"]]},
+{th:"ผมทำงานที่บริษัทญี่ปุ่นครับ",rm:"phǒm tham-ngaan thîi bɔɔ-ri-sàt yîi-pùn khráp",
+ kana:"ポム タムンガーン ティー ボーリサット イープン クラップ",ja:"私は日本の会社で働いています。",cat:"仕事",
+ note:"ทำงาน tham-ngaan = ทำ tham(する) + งาน ngaan(仕事)。修飾語は後ろに置くので บริษัทญี่ปุ่น bɔɔ-ri-sàt yîi-pùn は「会社・日本」の順。",
+ tokens:[["ผม","phǒm","私"],["ทำงาน","tham-ngaan","働く"],["ที่","thîi","〜で"],["บริษัท","bɔɔ-ri-sàt","会社"],["ญี่ปุ่น","yîi-pùn","日本"],["ครับ","khráp","(丁寧)"]]},
+{th:"ผมพูดภาษาไทยได้นิดหน่อยครับ",rm:"phǒm phûut phaa-sǎa-thai dâai nít-nɔ̀i khráp",
+ kana:"ポム プート パーサータイ ダイ ニットノイ クラップ",ja:"タイ語を少し話せます。",cat:"挨拶",
+ note:"動詞の後ろに ได้ dâai を付けると「〜できる」。ภาษาไทย phaa-sǎa-thai = ภาษา phaa-sǎa(言語) + ไทย thai(タイ)。",
+ tokens:[["ผม","phǒm","私"],["พูด","phûut","話す"],["ภาษาไทย","phaa-sǎa-thai","タイ語"],["ได้","dâai","できる"],["นิดหน่อย","nít-nɔ̀i","少し"],["ครับ","khráp","(丁寧)"]]},
+{th:"ผมไม่เข้าใจครับ พูดช้าๆ ได้ไหมครับ",rm:"phǒm mâi khâo-jai khráp phûut cháa-cháa dâai-mǎi khráp",
+ kana:"ポム マイ カオチャイ クラップ プート チャーチャー ダイマイ クラップ",
+ ja:"わかりません。ゆっくり話してもらえますか。",cat:"挨拶",
+ note:"เข้าใจ khâo-jai = เข้า khâo(入る) + ใจ jai(心)。ช้าๆ cháa-cháa は ช้า cháa(遅い)を重ねて「ゆっくり」。ได้ไหม dâai-mǎi で可否を尋ねる。",
+ tokens:[["ผม","phǒm","私"],["ไม่","mâi","〜ない"],["เข้าใจ","khâo-jai","理解する"],["พูด","phûut","話す"],["ช้าๆ","cháa-cháa","ゆっくり"],["ได้ไหม","dâai-mǎi","できますか"],["ครับ","khráp","(丁寧)"]]},
+{th:"ขอน้ำแข็งหน่อยครับ",rm:"khɔ̌ɔ náam-khɛ̌ng nɔ̀i khráp",kana:"コー ナームケーン ノイ クラップ",
+ ja:"氷をください。",cat:"食事",
+ note:"น้ำแข็ง náam-khɛ̌ng = น้ำ náam(水・液体) + แข็ง khɛ̌ng(硬い)。ขอ khɔ̌ɔ …หน่อย nɔ̀i が柔らかい依頼の型。",
+ tokens:[["ขอ","khɔ̌ɔ","ください"],["น้ำแข็ง","náam-khɛ̌ng","氷"],["หน่อย","nɔ̀i","少し(やわらげ)"],["ครับ","khráp","(丁寧)"]]},
+{th:"ไม่เผ็ดได้ไหมครับ",rm:"mâi phèt dâai-mǎi khráp",kana:"マイ ペット ダイマイ クラップ",
+ ja:"辛くなくできますか。",cat:"食事",
+ note:"ไม่ mâi + 形容詞/動詞 で否定。文末の ได้ไหม dâai-mǎi で「〜できますか」。",
+ tokens:[["ไม่","mâi","〜ない"],["เผ็ด","phèt","辛い"],["ได้ไหม","dâai-mǎi","できますか"],["ครับ","khráp","(丁寧)"]]},
+{th:"ร้านนี้อาหารอร่อยมากครับ",rm:"ráan níi aa-hǎan a-rɔ̀i mâak khráp",
+ kana:"ラーンニー アーハーン アロイ マーク クラップ",ja:"この店は料理がとてもおいしいです。",cat:"食事",
+ note:"「店は・料理が」のように主題と主語を並べる。มาก mâak は修飾する語の後ろに置く。",
+ tokens:[["ร้าน","ráan","店"],["นี้","níi","この"],["อาหาร","aa-hǎan","料理"],["อร่อย","a-rɔ̀i","おいしい"],["มาก","mâak","とても"],["ครับ","khráp","(丁寧)"]]},
+{th:"อันนี้เท่าไหร่ครับ",rm:"an-níi thâo-rài khráp",kana:"アンニー タオライ クラップ",
+ ja:"これはいくらですか。",cat:"買い物",
+ note:"อันนี้ an-níi = อัน an(個・物) + นี้ níi(この)。เท่าไหร่ thâo-rài = เท่า thâo(同じだけ) + ไหร่ rài(どれほど)。",
+ tokens:[["อันนี้","an-níi","これ"],["เท่าไหร่","thâo-rài","いくら"],["ครับ","khráp","(丁寧)"]]},
+{th:"เอาอันนี้ครับ",rm:"ao an-níi khráp",kana:"アオ アンニー クラップ",ja:"これをください。",cat:"買い物",
+ note:"เอา ao は「取る・もらう」。注文や買い物でそのまま「ください」として使える。",
+ tokens:[["เอา","ao","もらう"],["อันนี้","an-níi","これ"],["ครับ","khráp","(丁寧)"]]},
+{th:"ลดราคาได้ไหมครับ",rm:"lót-raa-khaa dâai-mǎi khráp",kana:"ロットラーカー ダイマイ クラップ",
+ ja:"値引きできますか。",cat:"買い物",
+ note:"ลดราคา lót-raa-khaa = ลด lót(減らす) + ราคา raa-khaa(価格)。",
+ tokens:[["ลดราคา","lót-raa-khaa","値引きする"],["ได้ไหม","dâai-mǎi","できますか"],["ครับ","khráp","(丁寧)"]]},
+{th:"ราคานี้แพงเกินไปครับ",rm:"raa-khaa níi phɛɛng kəən-pai khráp",
+ kana:"ラーカー ニー ペーン グーンパイ クラップ",ja:"この価格は高すぎます。",cat:"買い物",
+ note:"เกินไป kəən-pai = เกิน kəən(超える) + ไป pai(行く) → 形容詞の後ろで「〜すぎる」。",
+ tokens:[["ราคา","raa-khaa","価格"],["นี้","níi","この"],["แพง","phɛɛng","高い"],["เกินไป","kəən-pai","すぎる"],["ครับ","khráp","(丁寧)"]]},
+{th:"ขอใบเสร็จด้วยครับ",rm:"khɔ̌ɔ bai-sèt dûai khráp",kana:"コー バイセット ドゥアイ クラップ",
+ ja:"レシートもください。",cat:"買い物",
+ note:"ใบเสร็จ bai-sèt = ใบ bai(紙片) + เสร็จ sèt(完了)。ด้วย dûai は「〜も・一緒に」。",
+ tokens:[["ขอ","khɔ̌ɔ","ください"],["ใบเสร็จ","bai-sèt","レシート"],["ด้วย","dûai","も"],["ครับ","khráp","(丁寧)"]]},
+{th:"จ่ายบัตรได้ไหมครับ",rm:"jàai bàt dâai-mǎi khráp",kana:"チャーイ バット ダイマイ クラップ",
+ ja:"カードで払えますか。",cat:"買い物",
+ note:"จ่าย jàai(払う) + บัตร bàt(カード)。手段を表す前置詞は省略できる。",
+ tokens:[["จ่าย","jàai","払う"],["บัตร","bàt","カード"],["ได้ไหม","dâai-mǎi","できますか"],["ครับ","khráp","(丁寧)"]]},
+{th:"ขอโทษครับ ห้องน้ำอยู่ที่ไหนครับ",rm:"khɔ̌ɔ-thôot khráp hɔ̂ng-náam yùu thîi-nǎi khráp",
+ kana:"コートート クラップ ホンナーム ユー ティーナイ クラップ",ja:"すみません、トイレはどこですか。",cat:"移動",
+ note:"ห้องน้ำ hɔ̂ng-náam = ห้อง hɔ̂ng(部屋) + น้ำ náam(水)。อยู่ yùu が「ある・いる」。ที่ไหน thîi-nǎi = ที่ thîi(場所) + ไหน nǎi(どの)。",
+ tokens:[["ขอโทษ","khɔ̌ɔ-thôot","すみません"],["ห้องน้ำ","hɔ̂ng-náam","トイレ"],["อยู่","yùu","ある"],["ที่ไหน","thîi-nǎi","どこ"],["ครับ","khráp","(丁寧)"]]},
+{th:"ช่วยเรียกแท็กซี่ให้หน่อยครับ",rm:"chûai rîak thɛ́k-sîi hâi nɔ̀i khráp",
+ kana:"チュアイ リアック テクシー ハイ ノイ クラップ",ja:"タクシーを呼んでもらえますか。",cat:"移動",
+ note:"ช่วย chûai + 動詞 + ให้หน่อย hâi-nɔ̀i が最も使いやすい依頼の型。ให้ hâi は「〜のために」。",
+ tokens:[["ช่วย","chûai","〜してください"],["เรียก","rîak","呼ぶ"],["แท็กซี่","thɛ́k-sîi","タクシー"],["ให้","hâi","〜のために"],["หน่อย","nɔ̀i","(やわらげ)"],["ครับ","khráp","(丁寧)"]]},
+{th:"วันนี้รถติดมากครับ",rm:"wan-níi rót-tìt mâak khráp",kana:"ワンニー ロットティット マーク クラップ",
+ ja:"今日は渋滞がひどいです。",cat:"移動",
+ note:"รถติด rót-tìt = รถ rót(車) + ติด tìt(くっつく・詰まる)。時間を表す語は文頭に置くのが自然。",
+ tokens:[["วันนี้","wan-níi","今日"],["รถติด","rót-tìt","渋滞"],["มาก","mâak","とても"],["ครับ","khráp","(丁寧)"]]},
+{th:"ไปสนามบินใช้เวลาเท่าไหร่ครับ",rm:"pai sa-nǎam-bin chái wee-laa thâo-rài khráp",
+ kana:"パイ サナームビン チャイ ウェーラー タオライ クラップ",ja:"空港までどのくらいかかりますか。",cat:"移動",
+ note:"สนามบิน sa-nǎam-bin = สนาม sa-nǎam(広場) + บิน bin(飛ぶ)。ใช้เวลา chái-wee-laa = ใช้ chái(使う) + เวลา wee-laa(時間) →「時間がかかる」。",
+ tokens:[["ไป","pai","行く"],["สนามบิน","sa-nǎam-bin","空港"],["ใช้เวลา","chái wee-laa","時間がかかる"],["เท่าไหร่","thâo-rài","どのくらい"],["ครับ","khráp","(丁寧)"]]},
+{th:"พรุ่งนี้ผมจะไปโรงงานครับ",rm:"phrûng-níi phǒm jà pai roong-ngaan khráp",
+ kana:"プルンニー ポム チャ パイ ローンガーン クラップ",ja:"明日、工場へ行きます。",cat:"仕事",
+ note:"จะ jà を動詞の前に置くと未来。動詞そのものは形を変えない。โรงงาน roong-ngaan = โรง roong(建物) + งาน ngaan(仕事)。",
+ tokens:[["พรุ่งนี้","phrûng-níi","明日"],["ผม","phǒm","私"],["จะ","jà","〜する(未来)"],["ไป","pai","行く"],["โรงงาน","roong-ngaan","工場"],["ครับ","khráp","(丁寧)"]]},
+{th:"ผมอยากคุยกับลูกค้าครับ",rm:"phǒm yàak khui kàp lûuk-kháa khráp",
+ kana:"ポム ヤーク クイ ガップ ルークカー クラップ",ja:"お客様と話したいです。",cat:"仕事",
+ note:"อยาก yàak + 動詞 で「〜したい」。ลูกค้า lûuk-kháa = ลูก lûuk(子・実) + ค้า kháa(商い)。",
+ tokens:[["ผม","phǒm","私"],["อยาก","yàak","〜したい"],["คุย","khui","話す"],["กับ","kàp","〜と"],["ลูกค้า","lûuk-kháa","顧客"],["ครับ","khráp","(丁寧)"]]},
+{th:"ประชุมกี่โมงครับ",rm:"pra-chum kìi-moong khráp",kana:"プラチュム キーモーン クラップ",
+ ja:"会議は何時ですか。",cat:"仕事",
+ note:"กี่โมง kìi-moong = กี่ kìi(いくつ) + โมง moong(時)。主語や助詞がなくても文として成立する。",
+ tokens:[["ประชุม","pra-chum","会議"],["กี่โมง","kìi-moong","何時"],["ครับ","khráp","(丁寧)"]]},
+{th:"ขอนัดวันจันทร์ได้ไหมครับ",rm:"khɔ̌ɔ nát wan-jan dâai-mǎi khráp",
+ kana:"コー ナット ワンチャン ダイマイ クラップ",ja:"月曜日にお約束できますか。",cat:"仕事",
+ note:"ขอ khɔ̌ɔ + 動詞 で「〜させてください」。วันจันทร์ wan-jan = วัน wan(日) + จันทร์ jan(月)。",
+ tokens:[["ขอ","khɔ̌ɔ","〜させてください"],["นัด","nát","約束する"],["วันจันทร์","wan-jan","月曜日"],["ได้ไหม","dâai-mǎi","できますか"],["ครับ","khráp","(丁寧)"]]},
+{th:"ผมขอดูเอกสารหน่อยครับ",rm:"phǒm khɔ̌ɔ duu èek-ka-sǎan nɔ̀i khráp",
+ kana:"ポム コー ドゥー エーカサーン ノイ クラップ",ja:"書類を見せてください。",cat:"仕事",
+ note:"ขอ khɔ̌ɔ + 動詞 + หน่อย nɔ̀i で「〜させてください」の丁寧な形。",
+ tokens:[["ผม","phǒm","私"],["ขอ","khɔ̌ɔ","〜させてください"],["ดู","duu","見る"],["เอกสาร","èek-ka-sǎan","書類"],["หน่อย","nɔ̀i","(やわらげ)"],["ครับ","khráp","(丁寧)"]]},
+{th:"ผมจะส่งอีเมลให้พรุ่งนี้ครับ",rm:"phǒm jà sòng ii-meel hâi phrûng-níi khráp",
+ kana:"ポム チャ ソン イーメーン ハイ プルンニー クラップ",ja:"明日メールをお送りします。",cat:"仕事",
+ note:"ให้ hâi で「相手のために」を表す。時間を表す語は文末にも置ける。",
+ tokens:[["ผม","phǒm","私"],["จะ","jà","〜する(未来)"],["ส่ง","sòng","送る"],["อีเมล","ii-meel","メール"],["ให้","hâi","〜に(ために)"],["พรุ่งนี้","phrûng-níi","明日"],["ครับ","khráp","(丁寧)"]]},
+{th:"งานนี้ยากแต่สนุกครับ",rm:"ngaan níi yâak tɛ̀ɛ sa-nùk khráp",
+ kana:"ンガーンニー ヤーク テー サヌック クラップ",ja:"この仕事は難しいけれど楽しいです。",cat:"仕事",
+ note:"แต่ tɛ̀ɛ が「しかし」。形容詞はそのまま述語になり、「である」に当たる語は不要。",
+ tokens:[["งาน","ngaan","仕事"],["นี้","níi","この"],["ยาก","yâak","難しい"],["แต่","tɛ̀ɛ","しかし"],["สนุก","sa-nùk","楽しい"],["ครับ","khráp","(丁寧)"]]},
+{th:"ขอบคุณมากครับ",rm:"khɔ̀ɔp-khun mâak khráp",kana:"コープクン マーク クラップ",
+ ja:"ありがとうございます。",cat:"挨拶",
+ note:"ขอบคุณ khɔ̀ɔp-khun = ขอบ khɔ̀ɔp(感謝する) + คุณ khun(恩義・あなた)。มาก mâak を足すと丁寧さが増す。",
+ tokens:[["ขอบคุณ","khɔ̀ɔp-khun","ありがとう"],["มาก","mâak","とても"],["ครับ","khráp","(丁寧)"]]}
+,
+{th:"ขอดูหน้างานหน่อยได้ไหมครับ",rm:"khɔ̌ɔ duu nâa-ngaan nɔ̀i dâai-mǎi khráp",
+ kana:"コー ドゥー ナーンガーン ノイ ダイマイ クラップ",ja:"現場を見せていただけますか。",cat:"仕事",
+ note:"หน้างาน nâa-ngaan = หน้า nâa(面・前) + งาน ngaan(仕事) → 現場。ขอ khɔ̌ɔ + 動詞 + หน่อย nɔ̀i + ได้ไหม dâai-mǎi が最も丁寧な依頼の型。",
+ tokens:[["ขอ","khɔ̌ɔ","〜させてください"],["ดู","duu","見る"],["หน้างาน","nâa-ngaan","現場"],["หน่อย","nɔ̀i","(やわらげ)"],["ได้ไหม","dâai-mǎi","できますか"],["ครับ","khráp","(丁寧)"]]},
+{th:"ตอนนี้ใช้กระดาษบันทึกข้อมูลครับ",rm:"tɔɔn-níi chái kra-dàat ban-thʉ́k khɔ̂ɔ-muun khráp",
+ kana:"トーンニー チャイ クラダート バントゥック コームーン クラップ",ja:"今は紙でデータを記録しています。",cat:"仕事",
+ note:"ข้อมูล khɔ̂ɔ-muun = ข้อ khɔ̂ɔ(項目) + มูล muun(もと) → データ。บันทึก ban-thʉ́k が「記録する」。現状確認で使える一文。",
+ tokens:[["ตอนนี้","tɔɔn-níi","今"],["ใช้","chái","使う"],["กระดาษ","kra-dàat","紙"],["บันทึก","ban-thʉ́k","記録する"],["ข้อมูล","khɔ̂ɔ-muun","データ"],["ครับ","khráp","(丁寧)"]]},
+{th:"พนักงานกรอกข้อมูลวันละกี่ครั้งครับ",rm:"pha-nák-ngaan krɔ̀ɔk khɔ̂ɔ-muun wan-lá kìi khráng khráp",
+ kana:"パナックンガーン クローク コームーン ワンラ キークラン クラップ",ja:"従業員は1日に何回データを入力しますか。",cat:"仕事",
+ note:"วันละ wan-lá = วัน wan(日) + ละ lá(〜ごと) → 1日あたり。กี่ครั้ง kìi-khráng = กี่ kìi(いくつ) + ครั้ง khráng(回)。",
+ tokens:[["พนักงาน","pha-nák-ngaan","従業員"],["กรอก","krɔ̀ɔk","入力する"],["ข้อมูล","khɔ̂ɔ-muun","データ"],["วันละ","wan-lá","1日あたり"],["กี่ครั้ง","kìi-khráng","何回"],["ครับ","khráp","(丁寧)"]]},
+{th:"เครื่องจักรมีปัญหาบ่อยไหมครับ",rm:"khrʉ̂ang-jàk mii pan-hǎa bɔ̀i mǎi khráp",
+ kana:"クルアンチャック ミー パンハー ボイ マイ クラップ",ja:"機械はよく問題が起きますか。",cat:"仕事",
+ note:"เครื่องจักร khrʉ̂ang-jàk = เครื่อง khrʉ̂ang(機器) + จักร jàk(機械)。มีปัญหา mii-pan-hǎa で「問題がある」。บ่อย bɔ̀i は動詞の後ろ。",
+ tokens:[["เครื่องจักร","khrʉ̂ang-jàk","機械"],["มี","mii","ある"],["ปัญหา","pan-hǎa","問題"],["บ่อย","bɔ̀i","頻繁に"],["ไหม","mǎi","〜か"],["ครับ","khráp","(丁寧)"]]},
+{th:"ขอถ่ายรูปหน้างานได้ไหมครับ",rm:"khɔ̌ɔ thàai rûup nâa-ngaan dâai-mǎi khráp",
+ kana:"コー ターイ ループ ナーンガーン ダイマイ クラップ",ja:"現場の写真を撮ってもよいですか。",cat:"仕事",
+ note:"ถ่ายรูป thàai-rûup = ถ่าย thàai(写す) + รูป rûup(姿・絵)。工場では撮影許可を必ず確認する。",
+ tokens:[["ขอ","khɔ̌ɔ","〜させてください"],["ถ่ายรูป","thàai-rûup","写真を撮る"],["หน้างาน","nâa-ngaan","現場"],["ได้ไหม","dâai-mǎi","できますか"],["ครับ","khráp","(丁寧)"]]},
+{th:"ใครเป็นคนตรวจงานครับ",rm:"khrai pen khon trùat ngaan khráp",
+ kana:"クライ ペン コン トゥルアット ンガーン クラップ",ja:"どなたが検査を担当していますか。",cat:"仕事",
+ note:"เป็นคน pen-khon + 動詞 で「〜する役の人」。ใคร khrai(誰)は文頭に置くだけで疑問文になる。",
+ tokens:[["ใคร","khrai","誰"],["เป็นคน","pen-khon","〜する人"],["ตรวจ","trùat","検査する"],["งาน","ngaan","仕事"],["ครับ","khráp","(丁寧)"]]},
+{th:"ข้อมูลนี้ส่งให้สำนักงานใหญ่ทุกเดือนครับ",rm:"khɔ̂ɔ-muun níi sòng hâi sǎm-nák-ngaan-yài thúk dʉan khráp",
+ kana:"コームーン ニー ソン ハイ サムナックンガーンヤイ トゥック ドゥアン クラップ",
+ ja:"このデータは毎月本社へ送っています。",cat:"仕事",
+ note:"สำนักงานใหญ่ sǎm-nák-ngaan-yài = สำนักงาน sǎm-nák-ngaan(事務所) + ใหญ่ yài(大きい) → 本社。ทุกเดือน thúk-dʉan = ทุก thúk(毎) + เดือน dʉan(月)。",
+ tokens:[["ข้อมูลนี้","khɔ̂ɔ-muun níi","このデータ"],["ส่ง","sòng","送る"],["ให้","hâi","〜へ"],["สำนักงานใหญ่","sǎm-nák-ngaan-yài","本社"],["ทุกเดือน","thúk dʉan","毎月"],["ครับ","khráp","(丁寧)"]]},
+{th:"ปัญหาคือข้อมูลไม่ตรงกันครับ",rm:"pan-hǎa khʉʉ khɔ̂ɔ-muun mâi trong kan khráp",
+ kana:"パンハー クー コームーン マイ トロンガン クラップ",ja:"問題はデータが一致しないことです。",cat:"仕事",
+ note:"คือ khʉʉ は「AはBである」と定義するときの語。ตรงกัน trong-kan = ตรง trong(合う) + กัน kan(互いに) → 一致する。",
+ tokens:[["ปัญหา","pan-hǎa","問題"],["คือ","khʉʉ","〜である"],["ข้อมูล","khɔ̂ɔ-muun","データ"],["ไม่","mâi","〜ない"],["ตรงกัน","trong-kan","一致する"],["ครับ","khráp","(丁寧)"]]},
+{th:"ถ้าใช้ระบบนี้ จะลดงานเอกสารได้ครับ",rm:"thâa chái ra-bòp níi jà lót ngaan èek-ka-sǎan dâai khráp",
+ kana:"ター チャイ ラボップ ニー チャ ロット ンガーン エーカサーン ダイ クラップ",
+ ja:"このシステムを使えば書類作業を減らせます。",cat:"仕事",
+ note:"ถ้า thâa …จะ jà… で「もし〜なら〜する」。ลด lót(減らす)は ลดราคา lót-raa-khaa(値引き)と同じ語。",
+ tokens:[["ถ้า","thâa","もし"],["ใช้","chái","使う"],["ระบบนี้","ra-bòp níi","このシステム"],["จะ","jà","〜する"],["ลด","lót","減らす"],["งานเอกสาร","ngaan èek-ka-sǎan","書類作業"],["ได้","dâai","できる"],["ครับ","khráp","(丁寧)"]]},
+{th:"ระบบนี้ใช้บนมือถือได้ครับ",rm:"ra-bòp níi chái bon mʉʉ-thʉ̌ʉ dâai khráp",
+ kana:"ラボップ ニー チャイ ボン ムートゥー ダイ クラップ",ja:"このシステムは携帯でも使えます。",cat:"仕事",
+ note:"บน bon は「〜の上で」。มือถือ mʉʉ-thʉ̌ʉ = มือ mʉʉ(手) + ถือ thʉ̌ʉ(持つ)。動詞 + ได้ dâai で可能。",
+ tokens:[["ระบบนี้","ra-bòp níi","このシステム"],["ใช้","chái","使う"],["บน","bon","〜の上で"],["มือถือ","mʉʉ-thʉ̌ʉ","携帯"],["ได้","dâai","できる"],["ครับ","khráp","(丁寧)"]]},
+{th:"ขอนัดประชุมสัปดาห์หน้าได้ไหมครับ",rm:"khɔ̌ɔ nát pra-chum sàp-daa nâa dâai-mǎi khráp",
+ kana:"コー ナット プラチュム サプダー ナー ダイマイ クラップ",ja:"来週、打ち合わせのお約束をいただけますか。",cat:"仕事",
+ note:"สัปดาห์หน้า sàp-daa-nâa = สัปดาห์ sàp-daa(週) + หน้า nâa(次の)。หน้า nâa は場所では「前」、時間では「次」。",
+ tokens:[["ขอ","khɔ̌ɔ","〜させてください"],["นัด","nát","約束する"],["ประชุม","pra-chum","会議"],["สัปดาห์หน้า","sàp-daa nâa","来週"],["ได้ไหม","dâai-mǎi","できますか"],["ครับ","khráp","(丁寧)"]]},
+{th:"วันพุธบ่ายสองโมงสะดวกไหมครับ",rm:"wan-phút bàai sɔ̌ɔng moong sà-dùak mǎi khráp",
+ kana:"ワンプット バーイ ソーン モーン サドゥアック マイ クラップ",ja:"水曜の午後2時はご都合いかがですか。",cat:"仕事",
+ note:"บ่ายสองโมง bàai-sɔ̌ɔng-moong = บ่าย bàai(午後) + สอง sɔ̌ɔng(2) + โมง moong(時)。午後の時刻は บ่าย+数字+โมง。",
+ tokens:[["วันพุธ","wan-phút","水曜日"],["บ่าย","bàai","午後"],["สองโมง","sɔ̌ɔng moong","2時"],["สะดวก","sà-dùak","都合がよい"],["ไหม","mǎi","〜か"],["ครับ","khráp","(丁寧)"]]},
+{th:"ผมขอเลื่อนประชุมเป็นพรุ่งนี้ครับ",rm:"phǒm khɔ̌ɔ lʉ̂an pra-chum pen phrûng-níi khráp",
+ kana:"ポム コー ルアン プラチュム ペン プルンニー クラップ",ja:"打ち合わせを明日に変更させてください。",cat:"仕事",
+ note:"เลื่อน lʉ̂an は「ずらす・延期する」。เป็น pen で変更後を示す。謝罪を添えるなら文頭に ขอโทษครับ khɔ̌ɔ-thôot khráp。",
+ tokens:[["ผม","phǒm","私"],["ขอ","khɔ̌ɔ","〜させてください"],["เลื่อน","lʉ̂an","延期する"],["ประชุม","pra-chum","会議"],["เป็น","pen","〜に"],["พรุ่งนี้","phrûng-níi","明日"],["ครับ","khráp","(丁寧)"]]},
+{th:"ผมจะส่งสรุปประชุมให้ทางอีเมลครับ",rm:"phǒm jà sòng sà-rùp pra-chum hâi thaang ii-meel khráp",
+ kana:"ポム チャ ソン サルップ プラチュム ハイ ターン イーメーン クラップ",
+ ja:"議事録をメールでお送りします。",cat:"仕事",
+ note:"สรุปประชุม sà-rùp-pra-chum = สรุป sà-rùp(まとめ) + ประชุม pra-chum(会議) → 議事録。ทาง thaang + 手段 で「〜で」。",
+ tokens:[["ผม","phǒm","私"],["จะ","jà","〜する"],["ส่ง","sòng","送る"],["สรุปประชุม","sà-rùp pra-chum","議事録"],["ให้","hâi","〜へ"],["ทางอีเมล","thaang ii-meel","メールで"],["ครับ","khráp","(丁寧)"]]},
+{th:"ช่วยยืนยันกลับมาด้วยครับ",rm:"chûai yʉʉn-yan klàp maa dûai khráp",
+ kana:"チュアイ ユーンヤン クラップ マー ドゥアイ クラップ",ja:"ご確認のうえご返信ください。",cat:"仕事",
+ note:"ยืนยัน yʉʉn-yan = ยืน yʉʉn(立つ) + ยัน yan(支える) → 確認する。กลับมา klàp-maa = กลับ klàp(戻る) + มา maa(来る) → 返してくる。",
+ tokens:[["ช่วย","chûai","〜してください"],["ยืนยัน","yʉʉn-yan","確認する"],["กลับมา","klàp maa","返す"],["ด้วย","dûai","ぜひ"],["ครับ","khráp","(丁寧)"]]},
+{th:"ผมจะติดต่อกลับภายในวันนี้ครับ",rm:"phǒm jà tìt-tɔ̀ɔ klàp phaai-nai wan-níi khráp",
+ kana:"ポム チャ ティットー クラップ パーイナイ ワンニー クラップ",ja:"本日中にご連絡します。",cat:"仕事",
+ note:"ติดต่อ tìt-tɔ̀ɔ = ติด tìt(つく) + ต่อ tɔ̀ɔ(つなぐ) → 連絡する。ภายใน phaai-nai = ภาย phaai(側) + ใน nai(中) → 〜以内に。",
+ tokens:[["ผม","phǒm","私"],["จะ","jà","〜する"],["ติดต่อ","tìt-tɔ̀ɔ","連絡する"],["กลับ","klàp","折り返す"],["ภายใน","phaai-nai","〜以内に"],["วันนี้","wan-níi","今日"],["ครับ","khráp","(丁寧)"]]},
+{th:"ขอโทษครับ ผมจะไปสายประมาณสิบนาทีครับ",rm:"khɔ̌ɔ-thôot khráp phǒm jà pai sǎai pra-maan sìp naa-thii khráp",
+ kana:"コートート クラップ ポム チャ パイ サーイ プラマーン シップ ナーティー クラップ",
+ ja:"すみません、10分ほど遅れます。",cat:"仕事",
+ note:"สาย sǎai は時間に対する「遅い」。ไปสาย pai-sǎai で「遅れて行く」。ประมาณ pra-maan は数量の前に置いて「約」。",
+ tokens:[["ขอโทษ","khɔ̌ɔ-thôot","すみません"],["ผม","phǒm","私"],["จะ","jà","〜する"],["ไปสาย","pai sǎai","遅れて行く"],["ประมาณ","pra-maan","約"],["สิบนาที","sìp naa-thii","10分"],["ครับ","khráp","(丁寧)"]]},
+{th:"วันนี้ขอบคุณที่ให้เวลาครับ",rm:"wan-níi khɔ̀ɔp-khun thîi hâi wee-laa khráp",
+ kana:"ワンニー コープクン ティー ハイ ウェーラー クラップ",ja:"本日はお時間をいただきありがとうございました。",cat:"仕事",
+ note:"ขอบคุณที่ khɔ̀ɔp-khun-thîi + 動詞 で「〜してくれてありがとう」。訪問の締めの定番。",
+ tokens:[["วันนี้","wan-níi","今日"],["ขอบคุณ","khɔ̀ɔp-khun","ありがとう"],["ที่","thîi","〜してくれたこと"],["ให้","hâi","くれる"],["เวลา","wee-laa","時間"],["ครับ","khráp","(丁寧)"]]}
+].map(o=>Object.assign({kind:"s"},o));
+
+/* ---------- 状態 ---------- */
+const LS = "thai-flashcards-v2";
+let state = {progress:{}, custom:[], settings:{cat:"", newPerDay:10, mode:"mix", speak:true},
+             stats:{streak:0, lastDay:""}};
+let dbDoc = null, saveTimer = null, writeChain = Promise.resolve();
+const $ = id => document.getElementById(id);
+const DAY = 86400000;
+const IVS = [1,3,7,16,35,70,150,330];
+
+const words = () => W.concat(state.custom);
+const items = () => words().concat(S);
+const idOf = it => it.kind + ":" + it.th;
+const prog = it => state.progress[idOf(it)];
+
+function loadLocal(){ try{ const r = localStorage.getItem(LS); if(r) return JSON.parse(r); }catch(e){} return null; }
+function saveLocal(){ try{ localStorage.setItem(LS, JSON.stringify(state)); }catch(e){} }
+function setSync(t){ $("sync").textContent = t; }
+function hhmm(){ const d = new Date();
+  return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+/* ○✕の記録は即時保存する(タブを閉じても残る) */
+function saveNow(){
+  clearTimeout(saveTimer); saveTimer = null;
+  saveLocal();
+  if(!dbDoc){ setSync("この端末のみ " + hhmm()); return; }
+  const body = JSON.parse(JSON.stringify(state));
+  writeChain = writeChain.then(() => dbDoc.set(body))
+    .then(() => setSync("保存済み " + hhmm()))
+    .catch(() => setSync("この端末のみ " + hhmm()));
+}
+/* 遠隔と端末の記録を、項目ごとに新しい方を残して統合 */
+function mergeProgress(local, remote){
+  const out = Object.assign({}, local || {});
+  Object.keys(remote || {}).forEach(k => {
+    const a = out[k], b = remote[k];
+    if(!a || (b.last || 0) >= (a.last || 0)) out[k] = b;
+  });
+  return out;
+}
+function queueSave(){
+  saveLocal();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 900);
+}
+async function initStore(){
+  const l = loadLocal();
+  if(l){ state.progress = l.progress || {}; state.custom = l.custom || [];
+    state.settings = Object.assign(state.settings, l.settings || {});
+    state.stats = Object.assign(state.stats, l.stats || {}); }
+  renderAll(); setSync("この端末のみ");
+  if(!window.claude || !window.claude.use) return;
+  try{
+    const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+    if(!db || !user) return;
+    const uid = await user.id(); if(!uid) return;
+    dbDoc = db.doc("data/users/" + uid + "/study");
+    const snap = await Promise.race([dbDoc.get(), new Promise((_,rj)=>setTimeout(rj,10000))]);
+    if(snap && snap.exists){
+      const d = snap.data() || {};
+      state.progress = mergeProgress(state.progress, d.progress);
+      (d.custom || []).forEach(c => {
+        if(!state.custom.some(x => x.th === c.th)) state.custom.push(c); });
+      state.settings = Object.assign(state.settings, d.settings || {});
+      const rs = d.stats || {};
+      if((rs.lastDay || "") > (state.stats.lastDay || "")) state.stats = rs;
+      else state.stats.streak = Math.max(state.stats.streak || 0, rs.streak || 0);
+      renderAll();
+    }
+    saveNow();
+  }catch(e){ setSync("この端末のみ " + hhmm()); }
+}
+/* 画面を隢れるときに未保存分を書き出す */
+document.addEventListener("visibilitychange", () => {
+  if(document.hidden && saveTimer) saveNow(); });
+window.addEventListener("pagehide", () => { if(saveTimer) saveNow(); });
+
+/* ---------- ○✕ の記録 ---------- */
+function judge(it, ok){
+  const id = idOf(it);
+  const p = state.progress[id] || {iv:0, reps:0, ok:0, ng:0, missed:false, due:0};
+  if(ok){
+    p.ok++; p.reps++;
+    p.iv = IVS[Math.min(p.reps - 1, IVS.length - 1)];
+    p.due = Date.now() + p.iv * DAY;
+    if(p.missed && p.reps >= 2) p.missed = false;
+  } else {
+    p.ng++; p.reps = 0; p.iv = 0; p.missed = true;
+    p.due = Date.now() + 600000;
+  }
+  p.last = Date.now();
+  p.th = it.th; p.ja = it.ja; p.rm = it.rm;
+  state.progress[id] = p;
+  const today = new Date().toISOString().slice(0,10);
+  if(state.stats.lastDay !== today){
+    const y = new Date(Date.now() - DAY).toISOString().slice(0,10);
+    state.stats.streak = state.stats.lastDay === y ? (state.stats.streak || 0) + 1 : 1;
+    state.stats.lastDay = today;
+  }
+  saveNow();
+}
+function nextLabel(it, ok){
+  if(!ok) return "すぐ再出題";
+  const p = prog(it);
+  const n = IVS[Math.min((p ? p.reps : 0), IVS.length - 1)];
+  return n < 30 ? n + "日後" : Math.round(n/30) + "か月後";
+}
+
+/* ---------- 出題 ---------- */
+let queue = [], current = null, shown = false, dir = 0, qmode = "word",
+    done = 0, planned = 0, sAns = 0, sOk = 0, sNg = [], built = [], autoOk = null;
+
+function inScope(it){ const c = state.settings.cat; return !c || it.cat === c; }
+function modePool(){
+  const m = state.settings.mode;
+  if(m === "word") return words();
+  if(m === "read" || m === "build") return S;
+  return items();
+}
+function shuffle(a){ a = a.slice();
+  for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a; }
+function dueList(){ const n = Date.now();
+  return modePool().filter(it => inScope(it) && prog(it) && prog(it).due <= n); }
+function newList(){ return modePool().filter(it => inScope(it) && !prog(it)); }
+function weakList(){ return items().filter(it => prog(it) && prog(it).missed)
+  .sort((a,b) => prog(b).ng - prog(a).ng); }
+
+function modeFor(it){
+  if(it.kind === "w") return "word";
+  const m = state.settings.mode;
+  if(m === "read") return "read";
+  if(m === "build") return "build";
+  return Math.random() < 0.5 ? "read" : "build";
+}
+function begin(list){
+  queue = list.slice();
+  if(!queue.length) return false;
+  planned = queue.length; done = 0; sAns = 0; sOk = 0; sNg = [];
+  $("start-panel").hidden = true; $("done-panel").hidden = true; $("session").hidden = false;
+  showTab("study"); nextCard(); return true;
+}
+function startSession(){
+  begin(shuffle(dueList().concat(shuffle(newList()).slice(0, state.settings.newPerDay))));
+}
+function startWeak(){ begin(shuffle(weakList())); }
+function endSession(){
+  $("session").hidden = true; $("done-panel").hidden = false;
+  $("d-ans").textContent = sAns; $("d-ok").textContent = sOk; $("d-ng").textContent = sNg.length;
+  $("d-msg").textContent = sNg.length
+    ? "できなかった " + sNg.length + " 問は「苦手」に入りました。"
+    : "すべて○でした。";
+  $("btn-again-ng").disabled = !sNg.length;
+  renderAll();
+}
+function quitSession(){ $("session").hidden = true; $("start-panel").hidden = false; renderAll(); }
+
+function nextCard(){
+  if(!queue.length){ endSession(); return; }
+  current = queue.shift(); shown = false; autoOk = null; built = [];
+  qmode = modeFor(current);
+  dir = qmode === "word" ? (Math.random() < 0.5 ? 0 : 1) : 0;
+  updateCount();
+  $("judge").hidden = true; $("next-wrap").hidden = true;
+  $("build-wrap").hidden = qmode !== "build";
+  $("reveal-wrap").hidden = qmode === "build";
+  $("card").classList.add("tappable");
+  if(qmode === "build") drawPool();
+  drawCard();
+  try{ $("card").scrollIntoView({block:"start"}); }catch(e){}
+}
+function updateCount(){
+  $("s-count").textContent = "回答 " + sAns + "問 / 残り " + (queue.length + (shown ? 0 : 1)) + "問";
+  $("s-bar").style.width = (planned ? Math.min(done/planned, 1)*100 : 0) + "%";
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, m =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[m])); }
+
+function glossHtml(it){
+  if(!it.tokens) return "";
+  return '<div class="gloss">' + it.tokens.map(t =>
+    '<div class="g"><span class="gt">' + esc(t[0]) + '</span><span class="gj">' + esc(t[2]) +
+    '</span><span class="gr">' + esc(t[1]) + '</span></div>').join("") + '</div>';
+}
+/* 解説内のタイ語に、アプリの発音データからローマ字(声調記号つき)を自動で補う */
+let RM = null;
+/* 解説に出てくる形態素の発音(見出し語に無いものを補う) */
+const RM_EXTRA = {
+"วัน":"wan","ใจ":"jai","หน้า":"nâa","ติด":"tìt","โรง":"roong","โมง":"moong",
+"ใบ":"bai","ห้อง":"hɔ̂ng","กี่":"kìi","เครื่อง":"khrʉ̂ang","ขอบ":"khɔ̀ɔp",
+"รู้จัก":"rúu-jàk","เอ็ด":"èt","ลูกน้อง":"lûuk-nɔ́ɔng","แข็ง":"khɛ̌ng",
+"ผัด":"phàt","ไทย":"thai","เท่า":"thâo","ไหร่":"rài","เสร็จ":"sèt","จาก":"jàak",
+"ไฟ":"fai","ไฟฟ้า":"fai-fáa","ฟ้า":"fáa","สนาม":"sa-nǎam","บิน":"bin",
+"ตรง":"trong","เลี้ยว":"líao","ไหน":"nǎi","จันทร์":"jan","เข้า":"khâo","ค้า":"kháa",
+"มือ":"mʉʉ","ถือ":"thʉ̌ʉ","ข้อ":"khɔ̂ɔ","มูล":"muun","จักร":"jàk","จัก":"jàk",
+"สำนักงาน":"sǎm-nák-ngaan","ต่อ":"tɔ̀ɔ","ยืน":"yʉʉn","ยัน":"yan","โทษ":"thôot",
+"ไร":"rai","สบาย":"sà-baai","ยินดี":"yin-dii","ที่ได้":"thîi-dâai","ลา":"laa",
+"ก่อน":"kɔ̀ɔn","ยี่":"yîi","คนไทย":"khon-thai","ครอบ":"khrɔ̂ɔp","ครัว":"khrua",
+"แม่น้ำ":"mɛ̂ɛ-náam","หัว":"hǎa","กินข้าว":"kin-khâao","เปล่า":"plàao","มัน":"man",
+"ต้ม":"tôm","ยำ":"yam","ส้ม":"sôm","ตํา":"tam","ไข่":"khài","ดาว":"daao","ผล":"phǎn",
+"ไม้":"máai","ร้านกาแฟ":"ráan-kaa-fɛɛ","จ่ายเงิน":"jàai-ngən",
+"บัตรเครดิต":"bàt-khree-dìt","รถเมล์":"rót-mee","แรม":"rɛɛm","ส้าย":"sáai",
+"ขวา":"khwǎa","พรุ่ง":"phrûng","เมื่อ":"mʉ̂a","วาน":"waan","ตู้เย็น":"tûu-yen",
+"ตู้":"tûu","กลาง":"klaang","คืน":"khʉʉn","ตอน":"tɔɔn","อร่อยมาก":"a-rɔ̀i-mâak",
+"ทําอาหาร":"tham-aa-hǎan","อยากกิน":"yàak-kin","พูดได้":"phûut-dâai",
+"คุยกับ":"khui-kàp","เรียน":"rian","พนักงานขาย":"pha-nák-ngaan-khǎai",
+"ตัว":"tua","อย่าง":"yàang","ระบบงาน":"ra-bòp-ngaan","ฝ่าย":"fàai",
+"ผลิต":"phà-lìt","เลื่อนประชุม":"lʉ̂an-pra-chum","สะดวกไหม":"sà-dùak-mǎi",
+"ตรวจสอบ":"trùat-sɔ̀ɔp","สอบ":"sɔ̀ɔp","กรอกข้อมูล":"krɔ̀ɔk-khɔ̂ɔ-muun",
+"นาม":"naam","ตั้ง":"tâng","ค่าติดตั้ง":"khâa-tìt-tâng","ค่า":"khâa",
+"อบรมพนักงาน":"òp-rom-pha-nák-ngaan","ประมาณสิบนาที":"pra-maan-sìp-naa-thii",
+"นาที":"naa-thii","ชั้นสอง":"chán-sɔ̌ong","พุธ":"phút","ไม่ว่าง":"mâi-wâang",
+"เสียบ่อย":"sǎa-bɔ̀i","เสีย":"sǎa","บริษัทองค์กร":"bɔɔ-ri-sàt-ong-kɔɔn",
+"บริษัทมี่ปุ่น":"bɔɔ-ri-sàt-yîi-pùn","ภาษา":"phaa-sǎa","อัน":"an",
+"เกิน":"kəən","ให้หน่อย":"hâi-nɔ̀i","ละ":"lá","ครั้ง":"khráng",
+"มีปัญหา":"mii-pan-hǎa","ถ่าย":"thàai","รูป":"rûup","ทุก":"thúk","กัน":"kan",
+"บ่ายสองโมง":"bàai-sɔ̌ong-moong","ขอโทษครับ":"khɔ̌ɔ-thôot-khráp",
+"ทาง":"thaang","ภาย":"phaai","ใน":"nai","สาย":"sǎai","ขอบคุณที่":"khɔ̀ɔp-khun-thîi",
+"ชั่วโมง":"chúa-moong","แบบ":"bɛ̀ɛp","กรุงเทพ":"krung-thêep",
+"อังกริษ":"ang-krìt","ยี่ปุ่น":"yîi-pùn","หน้าจอ":"nâa-jɔɔ"
+};
+function buildRm(){
+  RM = Object.assign({}, RM_EXTRA);
+  words().forEach(w => { if(w.th && w.rm && w.rm !== "—") RM[w.th] = w.rm; });
+  S.forEach(s => {
+    RM[s.th] = s.rm;
+    (s.tokens || []).forEach(t => { if(!RM[t[0]]) RM[t[0]] = t[1]; });
+  });
+}
+const THAI_RUN = /[฀-๿]+/g;
+const HAS_RM = /^[\s　]*[A-Za-zÀ-ɏɔɛəʉŋ]/;
+function annotateThai(text){
+  if(!RM) buildRm();
+  const src = String(text);
+  return src.replace(THAI_RUN, (m, i) => {
+    if(HAS_RM.test(src.slice(i + m.length))) return m;   // すでにローマ字がある
+    return RM[m] ? m + " " + RM[m] : m;                 // 辞書にあれば補う
+  });
+}
+function noteHtml(it){
+  if(!it.note) return "";
+  return '<div class="note"><b>解説</b>' + esc(annotateThai(it.note)) + '</div>';
+}
+function exHtml(it){
+  if(!it.ex) return "";
+  return '<div class="ex"><b>例文</b><div class="ex-th">' + esc(it.ex[0]) + '</div>' +
+    '<div class="ex-rm">' + esc(it.ex[1]) + '</div><div class="ex-ja">' + esc(it.ex[2]) + '</div>' +
+    '<button class="ex-speak" type="button" data-speak-ex="1">♪ 例文を聞く</button></div>';
+}
+function speakBtn(){ return '<button class="speak" type="button" data-speak="1">♪ 発音を聞く</button>'; }
+
+function drawCard(){
+  const c = current;
+  const tags = {word: dir===0 ? "タイ語 → 日本語" : "日本語 → タイ語",
+                read:"文章を読む", build:"文章を作る"};
+  let h = '<div class="dirtag">' + tags[qmode] + '</div><div class="cat">' + esc(c.cat) + '</div>';
+  if(qmode === "word"){
+    if(dir === 0){
+      h += '<div class="thai-big">' + esc(c.th) + '</div><div class="roman">' + esc(c.rm) + '</div>' +
+           speakBtn();
+      if(shown) h += '<div class="divider"></div><div class="kana">' + esc(c.kana) + '</div>' +
+                     '<div class="ja-ans">' + esc(c.ja) + '</div>' + noteHtml(c) + exHtml(c);
+      else h += '<div class="tap">タップで答えを表示</div>';
+    } else {
+      h += '<div class="ja-big">' + esc(c.ja) + '</div>';
+      if(shown) h += '<div class="divider"></div><div class="thai-big">' + esc(c.th) + '</div>' +
+                     '<div class="roman">' + esc(c.rm) + '</div><div class="kana">' + esc(c.kana) +
+                     '</div>' + speakBtn() + noteHtml(c) + exHtml(c);
+      else h += '<div class="tap">タップで答えを表示</div>';
+    }
+  } else if(qmode === "read"){
+    h += '<div class="thai-sent">' + esc(c.th) + '</div>' +
+         '<div class="roman">' + esc(c.rm) + '</div>' + speakBtn();
+    if(shown) h += '<div class="divider"></div><div class="ja-ans">' + esc(c.ja) + '</div>' +
+                   '<div class="kana">' + esc(c.kana) +
+                   '</div>' + glossHtml(c) + noteHtml(c);
+    else h += '<div class="tap">タップで答えを表示</div>';
+  } else {
+    h += '<div class="ja-big">' + esc(c.ja) + '</div>';
+    if(shown){
+      const mine = built.map(i => current.tokens[i][1]).join(" ");
+      h += '<div class="verdict ' + (autoOk ? "ok" : "no") + '">' +
+           (autoOk ? "○ 正解" : "✕ 不正解") + '</div>';
+      if(!autoOk) h += '<div class="muted" style="font-family:var(--mono);font-size:.88rem">あなたの答え: ' +
+                       esc(mine || "(なし)") + '</div>';
+      h += '<div class="divider"></div><div class="thai-sent">' + esc(c.th) + '</div>' +
+           '<div class="roman">' + esc(c.rm) + '</div><div class="kana">' + esc(c.kana) + '</div>' +
+           speakBtn() + glossHtml(c) + noteHtml(c);
+    } else h += '<div class="tap">下の発音記号を順番にタップして、この意味の文を作る</div>';
+  }
+  $("card").innerHTML = h;
+}
+
+/* ---------- 並べ替え ---------- */
+function drawPool(){
+  const order = shuffle(current.tokens.map((t,i) => i));
+  $("pool").dataset.order = JSON.stringify(order);
+  renderBuild();
+}
+function renderBuild(){
+  const order = JSON.parse($("pool").dataset.order || "[]");
+  const slot = $("slot");
+  if(!built.length){
+    slot.className = "slot empty";
+    slot.innerHTML = '<span class="ph">下の発音記号を順番にタップして文を作る</span>';
+  } else {
+    slot.className = "slot";
+    slot.innerHTML = built.map(i =>
+      '<button class="chip inslot" type="button" data-rm="' + i + '">' +
+      esc(current.tokens[i][1]) + '</button>').join("");
+  }
+  $("pool").innerHTML = order.map(i =>
+    '<button class="chip" type="button" data-add="' + i + '"' +
+    (built.indexOf(i) >= 0 ? " disabled" : "") + '>' + esc(current.tokens[i][1]) +
+    '</button>').join("");
+  $("btn-check").disabled = built.length === 0;
+  $("btn-check").textContent = built.length === current.tokens.length ? "確認する"
+    : "確認する(" + built.length + "/" + current.tokens.length + ")";
+}
+function checkBuild(force){
+  const mine = built.join(",");
+  const right = current.tokens.map((t,i) => i).join(",");
+  autoOk = force === true ? false : (mine === right);
+  shown = true;
+  $("build-wrap").hidden = true;
+  drawCard();
+  if(state.settings.speak) speak(current.th);
+  try{ judge(current, autoOk); }catch(e){ setSync("保存できません"); }
+  sAns++;
+  if(autoOk){ sOk++; done++; } else { sNg.push(current); queue.push(current); }
+  $("next-wrap").hidden = false;
+  renderNgBadge();
+  updateCount();
+  try{ $("next-wrap").scrollIntoView({block:"end"}); }catch(e){}
+}
+
+/* ---------- 答え表示と○✕ ---------- */
+function reveal(){
+  if(shown || !current || qmode === "build") return;
+  shown = true; drawCard();
+  $("reveal-wrap").hidden = true;
+  $("judge").innerHTML =
+    '<button type="button" data-j="0"><span>✕ できなかった</span><em>' + nextLabel(current,false) +
+    '</em></button>' +
+    '<button type="button" data-j="1"><span>○ できた</span><em>' + nextLabel(current,true) +
+    '</em></button>';
+  Array.prototype.forEach.call($("judge").querySelectorAll("button"), b => {
+    b.onclick = ev => { ev.preventDefault(); ev.stopPropagation(); record(b.dataset.j === "1"); };
+  });
+  $("judge").hidden = false;
+  if(state.settings.speak) speak(current.th);
+  try{ $("judge").scrollIntoView({block:"end"}); }catch(e){}
+}
+function record(ok){
+  if(!current) return;
+  const c = current;
+  try{ judge(c, ok); }catch(e){ setSync("保存できません"); }
+  sAns++;
+  if(ok){ sOk++; done++; } else { sNg.push(c); queue.push(c); }
+  renderNgBadge();
+  nextCard();
+}
+
+/* ---------- 音声 ---------- */
+let thVoice = null;
+function pickVoice(){
+  try{
+    const vs = speechSynthesis.getVoices() || [];
+    thVoice = vs.find(v => v.lang && v.lang.toLowerCase().indexOf("th") === 0) || null;
+    $("voice-note").hidden = !(vs.length && !thVoice);
+  }catch(e){}
+}
+function speak(t){
+  try{
+    if(!window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = "th-TH"; u.rate = 0.8;
+    if(thVoice) u.voice = thVoice;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- 描画 ---------- */
+function statusOf(it){
+  const p = prog(it);
+  if(!p) return ["未学習",""];
+  if(p.missed) return ["苦手","bad"];
+  if(p.due <= Date.now()) return ["要復習","duep"];
+  if(p.iv >= 16) return ["定着","mature"];
+  return ["学習中","learn"];
+}
+function renderNgBadge(){
+  const n = weakList().length;
+  $("tab-ng").textContent = n ? n : "";
+  $("c-ng").textContent = n;
+  $("btn-start-ng").disabled = !n;
+}
+function renderStart(){
+  $("c-due").textContent = dueList().length;
+  $("c-new").textContent = Math.min(newList().length, state.settings.newPerDay);
+  renderNgBadge();
+  const none = (dueList().length + newList().length) === 0;
+  $("btn-start").disabled = none;
+  $("btn-start").textContent = none ? "この範囲に出題がありません" : "学習をはじめる";
+}
+function renderWeak(){
+  const list = weakList();
+  $("nglist").innerHTML = list.length ? list.map(it => {
+    const p = prog(it);
+    return '<li><span class="l-th' + (it.kind === "s" ? " wide" : "") + '">' + esc(it.th) +
+      '</span><span class="l-mid"><span class="l-ja">' + esc(it.ja) +
+      '</span><br><span class="l-rm">' + esc(it.rm) + '</span></span>' +
+      '<span class="pill bad">✕' + p.ng + '</span></li>';
+  }).join("") : '<li><span class="muted">まだありません。</span></li>';
+  $("btn-ng2").disabled = !list.length;
+  $("btn-ng2").textContent = list.length ? "苦手だけ復習する(" + list.length + "問)" : "苦手はありません";
+}
+function renderList(){
+  const q = ($("q").value || "").trim().toLowerCase();
+  const kind = $("sel-kind").value;
+  const pool = kind === "s" ? S : words();
+  const list = pool.filter(it => !q ||
+    (it.th + it.rm + (it.kana||"") + it.ja + (it.note||"")).toLowerCase().indexOf(q) >= 0);
+  $("ilist").innerHTML = list.slice(0,300).map(it => {
+    const s = statusOf(it);
+    const own = it.kind === "w" && state.custom.some(x => x.th === it.th);
+    return '<li><span class="l-th' + (it.kind === "s" ? " wide" : "") + '">' + esc(it.th) +
+      '</span><span class="l-mid"><span class="l-ja">' + esc(it.ja) +
+      '</span><br><span class="l-rm">' + esc(it.rm) + (it.note ? " ・解説あり" : "") +
+      '</span></span><span class="pill ' + s[1] + '">' + s[0] + '</span>' +
+      (own ? '<button class="x" type="button" data-del="' + esc(it.th) + '" aria-label="削除">×</button>' : '') +
+      '</li>';
+  }).join("");
+  $("icount").textContent = list.length + " 件" + (list.length > 300 ? "(先頭300件)" : "") +
+    (kind === "s" ? " / 解説と単語分解つき" : "");
+}
+function renderStats(){
+  const all = items(), now = Date.now();
+  let mature = 0, learn = 0, fresh = 0;
+  all.forEach(it => { const p = prog(it);
+    if(!p) fresh++; else if(p.iv >= 16 && !p.missed) mature++; else learn++; });
+  $("t-total").textContent = all.length; $("t-mature").textContent = mature;
+  $("t-learn").textContent = learn; $("t-new").textContent = fresh;
+  $("t-ng").textContent = weakList().length;
+  $("t-ngtotal").textContent = Object.keys(state.progress)
+    .reduce((n,k) => n + (state.progress[k].ng || 0), 0);
+  $("t-streak").textContent = state.stats.streak || 0;
+  const pct = all.length ? Math.round((mature + learn*0.4) / all.length * 100) : 0;
+  $("t-bar").style.width = pct + "%";
+  $("t-sum").textContent = "習得度 約" + pct + "%。単語 " + words().length + " 語、文章 " +
+    S.length + " 文のうち未学習は " + fresh + " 件。";
+
+  const b = [0,0,0,0,0,0,0];
+  all.forEach(it => { const p = prog(it); if(!p) return;
+    const d = Math.floor((p.due - now) / DAY);
+    if(d < 0) b[0]++; else if(d < 7) b[d]++; });
+  const max = Math.max.apply(null, b.concat([1]));
+  const nm = ["今日","+1","+2","+3","+4","+5","+6"];
+  $("fc").innerHTML = b.map((n,i) => '<div><small>' + n + '</small><i style="height:' +
+    Math.round(n/max*68 + 2) + 'px"></i><small>' + nm[i] + '</small></div>').join("");
+
+  $("catstats").innerHTML = CATS.map(cat => {
+    const cs = all.filter(it => it.cat === cat);
+    const ok = cs.filter(it => prog(it)).length;
+    const p = cs.length ? Math.round(ok/cs.length*100) : 0;
+    return '<div class="catrow"><span>' + cat + '</span><span class="bar"><i style="width:' + p +
+      '%"></i></span><span class="n">' + ok + '/' + cs.length + '</span></div>';
+  }).join("");
+}
+function renderAll(){
+  $("sel-cat").value = state.settings.cat;
+  $("sel-new").value = String(state.settings.newPerDay);
+  $("sel-mode").value = state.settings.mode;
+  $("chk-speak").checked = !!state.settings.speak;
+  renderStart(); renderWeak(); renderList(); renderStats();
+}
+
+/* ---------- 配線 ---------- */
+(function fillCats(){
+  const opts = CATS.map(c => '<option value="' + c + '">' + c + '</option>').join("");
+  $("sel-cat").insertAdjacentHTML("beforeend", opts);
+  $("n-cat").innerHTML = opts;
+})();
+function showTab(name){
+  ["study","weak","list","stats"].forEach(n => {
+    $("view-" + n).hidden = (n !== name);
+    $("tab-" + n).setAttribute("aria-selected", String(n === name));
+  });
+}
+$("tab-study").onclick = () => showTab("study");
+$("tab-weak").onclick = () => { renderWeak(); showTab("weak"); };
+$("tab-list").onclick = () => { renderList(); showTab("list"); };
+$("tab-stats").onclick = () => { renderStats(); showTab("stats"); };
+
+$("btn-start").onclick = startSession;
+$("btn-start-ng").onclick = startWeak;
+$("btn-ng2").onclick = startWeak;
+$("btn-quit").onclick = quitSession;
+$("btn-again").onclick = () => { $("done-panel").hidden = true; $("start-panel").hidden = false;
+  renderStart(); };
+$("btn-again-ng").onclick = () => { const l = sNg.slice(); if(l.length) begin(shuffle(l)); };
+$("btn-reveal").onclick = reveal;
+$("btn-next").onclick = () => nextCard();
+$("btn-check").onclick = () => checkBuild(false);
+$("btn-giveup").onclick = () => checkBuild(true);
+$("btn-clear").onclick = () => { built = []; renderBuild(); };
+$("slot").onclick = e => { const b = e.target.closest("[data-rm]"); if(!b) return;
+  const i = built.indexOf(+b.dataset.rm); if(i >= 0) built.splice(i,1); renderBuild(); };
+$("pool").onclick = e => { const b = e.target.closest("[data-add]"); if(!b || b.disabled) return;
+  built.push(+b.dataset.add); renderBuild(); };
+$("card").onclick = e => {
+  if(e.target.closest("[data-speak-ex]")){ e.stopPropagation();
+    if(current && current.ex) speak(current.ex[0]); return; }
+  if(e.target.closest("[data-speak]")){ e.stopPropagation(); if(current) speak(current.th); return; }
+  if(!$("next-wrap").hidden){ nextCard(); return; }
+  reveal();
+};
+$("card").onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); reveal(); } };
+document.addEventListener("keydown", e => {
+  if($("session").hidden) return;
+  if(e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  if(e.key === " "){ e.preventDefault(); if(!$("next-wrap").hidden) nextCard(); else reveal(); }
+  else if(!$("judge").hidden){ if(e.key === "1") record(false); else if(e.key === "2") record(true); }
+});
+$("sel-mode").onchange = e => { state.settings.mode = e.target.value; queueSave(); renderStart(); };
+$("sel-cat").onchange = e => { state.settings.cat = e.target.value; queueSave(); renderStart(); };
+$("sel-new").onchange = e => { state.settings.newPerDay = +e.target.value; queueSave(); renderStart(); };
+$("chk-speak").onchange = e => { state.settings.speak = e.target.checked; queueSave(); };
+$("q").oninput = renderList;
+$("sel-kind").onchange = renderList;
+$("ilist").onclick = e => {
+  const b = e.target.closest("[data-del]"); if(!b) return;
+  const th = b.dataset.del;
+  state.custom = state.custom.filter(c => c.th !== th);
+  delete state.progress["w:" + th];
+  RM = null;
+  queueSave(); renderAll();
+};
+$("btn-add").onclick = () => {
+  const th = $("n-th").value.trim(), ja = $("n-ja").value.trim(), rm = $("n-rm").value.trim();
+  if(!th || !ja || !rm){
+    $("add-msg").textContent = "タイ語・日本語・ローマ字は必須です"; return; }
+  if(!/[̀́̂̌]/.test(rm.normalize("NFD")) && !toneOk){
+    toneOk = true;
+    $("add-msg").textContent = "声調記号(à á â ǎ)がありません。このまま追加するならもう一度「追加する」を押してください";
+    setTimeout(() => { toneOk = false; }, 8000);
+    return; }
+  toneOk = false;
+  if(words().some(c => c.th === th)){ $("add-msg").textContent = "同じタイ語がすでにあります"; return; }
+  const exTh = $("n-ex").value.trim(), exRm = $("n-exrm").value.trim(),
+        exJa = $("n-exja").value.trim();
+  if(exTh && !exRm){
+    $("add-msg").textContent = "例文にはローマ字(声調記号つき)を入れてください"; return; }
+  state.custom.push({kind:"w", th:th, rm:rm,
+    ex: exTh ? [exTh, exRm, exJa || "—"] : null,
+    kana:$("n-kana").value.trim() || "—", ja:ja, cat:$("n-cat").value,
+    note:$("n-note").value.trim()});
+  RM = null;
+  ["n-th","n-ja","n-rm","n-kana","n-note","n-ex","n-exrm","n-exja"].forEach(i => $(i).value = "");
+  $("add-msg").textContent = "追加しました";
+  setTimeout(() => { $("add-msg").textContent = ""; }, 2500);
+  queueSave(); renderAll();
+};
+let toneOk = false, armed = false;
+$("btn-reset").onclick = () => {
+  if(!armed){ armed = true; $("btn-reset").textContent = "本当にリセットする";
+    $("reset-msg").textContent = "○✕の記録と苦手リストが消えます。追加した単語は残ります。";
+    setTimeout(() => { armed = false; $("btn-reset").textContent = "学習の記録をリセット";
+      $("reset-msg").textContent = ""; }, 6000); return; }
+  state.progress = {}; state.stats = {streak:0, lastDay:""};
+  armed = false; $("btn-reset").textContent = "学習の記録をリセット";
+  $("reset-msg").textContent = "リセットしました";
+  queueSave(); renderAll();
+};
+if(window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+initStore();
+</script>
+
+
+<script>
+/* Service Worker: 2回目以降はオフラインでも開ける */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js", {scope: "./"}).catch(function(){});
+  });
+}
+</script>
+</body></html>
